@@ -132,6 +132,37 @@ def to_network_image(rgb: np.ndarray, gray: bool = True) -> np.ndarray:
     return rgb[:, :, ::-1].copy()  # upstream reads BGR
 
 
+# --------------------------------------------------------------------------- event input
+
+# The time surface of baselines/spnv2_events (Table I row 4), same constants: the events of the
+# benchmark window [t - 50 ms, t), exponential decay tau = window / 2, count channel saturating at 16.
+EVENT_WINDOW_NS = 50_000_000
+EVENT_TAU_NS = 25_000_000
+EVENT_COUNT_CAP = 16
+
+
+def time_surface_image(ev, t_ref_ns: int, height: int, width: int) -> np.ndarray:
+    """(H, W, 3) uint8: time surfaces of the negative and positive events, log event count."""
+    from oshd.events import event_histogram, time_surface
+
+    ts = time_surface(ev, t_ref_ns, EVENT_TAU_NS, height, width)  # (2, H, W), [neg, pos]
+    n = event_histogram(ev, height, width).sum(0)
+    cnt = np.minimum(np.log1p(n) / np.log1p(EVENT_COUNT_CAP), 1.0)
+    img = np.stack([ts[0], ts[1], cnt], -1)
+    return np.clip(img * 255.0 + 0.5, 0, 255).astype(np.uint8)
+
+
+def sensor_image(traj, sensor: str, index: int, t_ns: int, events: bool):
+    """The sample's input image and the intrinsics it is in. ``events``: the time surface of the
+    ``events`` camera at ``t_ns`` (real: the EVK4, whose list poses are in its frame; sim / twin:
+    the event camera pixel-aligned with ``rgb``, same K and pose), else the ``sensor`` frame."""
+    if not events:
+        return traj.frame(sensor, int(index)), traj.calibration.intrinsics(sensor)
+    intr = traj.calibration.intrinsics("events")
+    ev = traj.events(int(t_ns) - EVENT_WINDOW_NS, int(t_ns))
+    return time_surface_image(ev, int(t_ns), intr.height, intr.width), intr
+
+
 # --------------------------------------------------------------------------- symmetry
 
 

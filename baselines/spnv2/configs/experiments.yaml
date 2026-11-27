@@ -19,6 +19,16 @@ vcams:
     height: 512
     K: [[454.5454545454545, 0.0, 320.5], [0.0, 454.5454545454545, 256.5], [0.0, 0.0, 1.0]]
 
+  # Events real <-> twin camera: the EVK4 (1280x720, f 1694.8, FoV 41.4 x 24.0 deg) halved, 640x360,
+  # padded to 640x384. The EVK4 is the narrower camera, so the twin's 320x240 event camera (FoV of the
+  # rgb camera, 70.3 x 55.7 deg) is cropped to it and upsampled x3.73; the twin camera sits at the
+  # RealSense colour pose, not the EVK4's, so the twin target is in this view less often (origin in
+  # view: twin test 52%, real events test 90%).
+  evk4_half:
+    width: 640
+    height: 384
+    K: [[847.4, 0.0, 319.5], [0.0, 847.4, 191.5], [0.0, 0.0, 1.0]]
+
 targets:
   satellite_mockup:
     cad: models/sim/satellite_mockup/model.obj
@@ -53,3 +63,18 @@ experiments:
     targets: [antena, antena_1_solar]
     stride: 1
     adapt_list: results/real/real_realsense_color_train_v3
+  # Table II, event rows: the time surface of baselines/spnv2_events (Table I row 4) as input
+  real_events:               # real train split (EVK4) -> twin test (and real events test)
+    train_list: results/real/real_events_train_v3
+    input: events
+    gray: false
+    vcam: evk4_half
+    targets: [antena, antena_1_solar]
+    stride: 1                # 20 Hz reference times, disjoint 50 ms windows: 34 317 samples
+  twin_events:               # twin train split (sim events) -> real events test (and twin test)
+    train_list: results/sim/twin_train_v3
+    input: events
+    gray: false
+    vcam: evk4_half
+    targets: [antena, antena_1_solar]
+    stride: 1

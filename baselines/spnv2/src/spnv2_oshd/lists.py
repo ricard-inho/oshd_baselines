@@ -54,6 +54,7 @@ from .common import (
     canonicalize,
     ensure_upstream_on_path,
     estimate_reference,
+    sensor_image,
     to_network_image,
     work_dir,
     write_camera_files,
@@ -212,18 +213,18 @@ def project_box(vertices: np.ndarray, T: np.ndarray, vcam: VirtualCamera) -> np.
 _W: dict = {}
 
 
-def _init(vcam_d, kp, c, rots, R_ref, verts, sensor, real, img_dir, mask_dir, gray):
+def _init(vcam_d, kp, c, rots, R_ref, verts, sensor, real, img_dir, mask_dir, gray, events=False):
     from oshd_bench import open_dataset
 
     ds = open_dataset()
     vcam = VirtualCamera(**vcam_d)
     _W.update(ds=ds, vcam=vcam, warp=Warper(vcam), kp=np.asarray(kp), c=np.asarray(c), rots=np.asarray(rots),
               R_ref=np.asarray(R_ref), verts=np.asarray(verts), sensor=sensor, real=real, img_dir=Path(img_dir),
-              mask_dir=Path(mask_dir), gray=gray, vi=vcam.intrinsics(), vm=vcam.intrinsics(0.25))
+              mask_dir=Path(mask_dir), gray=gray, events=events, vi=vcam.intrinsics(), vm=vcam.intrinsics(0.25))
 
 
 def _one(row: tuple) -> list | None:
-    traj_name, index, obj_name, scale, T_flat = row
+    traj_name, index, t_ns, obj_name, scale, T_flat = row
     w = _W
     vcam, vi = w["vcam"], w["vi"]
     T_u = unit_pose(T_flat, scale)
@@ -235,9 +236,9 @@ def _one(row: tuple) -> list | None:
     uv, _ = vi.project(pts)
     uv = uv / np.array([vcam.width, vcam.height])
     traj = trajectory(w["ds"], traj_name)
-    intr = traj.calibration.intrinsics(w["sensor"])
+    raw, intr = sensor_image(traj, w["sensor"], index, t_ns, w["events"])
     fname = f"{traj_name}_{int(index):06d}.jpg"
-    img = w["warp"](traj.frame(w["sensor"], int(index)), intr)
+    img = w["warp"](raw, intr)
     cv2.imwrite(str(w["img_dir"] / fname), to_network_image(img, w["gray"]), [cv2.IMWRITE_JPEG_QUALITY, 95])
     vm = w["vm"]
     if w["real"]:
@@ -247,7 +248,7 @@ def _one(row: tuple) -> list | None:
         mask = render_mask(w["ds"].objects[obj_name], T_m, vm).astype(np.uint8) * 255
     else:
         sem = (traj.frame("semantic", int(index)) == traj.semantic_classes["target"]).astype(np.uint8) * 255
-        full = w["warp"](sem, intr)
+        full = w["warp"](sem, traj.calibration.intrinsics(w["sensor"]))
         mask = (cv2.resize(full, (vm.width, vm.height), interpolation=cv2.INTER_AREA) > 127).astype(np.uint8) * 255
     cv2.imwrite(str(w["mask_dir"] / fname), mask, [cv2.IMWRITE_JPEG_QUALITY, 100])
     b = box / np.array([vcam.width, vcam.height, vcam.width, vcam.height])
@@ -296,6 +297,7 @@ def convert(exp_name: str, target: str, stride: int | None = None, limit: int | 
     meta_p = sub / "meta.json"
     key = {"train_list": str(e["train_list"]), "revision": prep.get("revision"), "n_gt": len(gt),
            "stride": stride or int(e.get("stride", 1)), "limit": limit, "gray": bool(e.get("gray", True)),
+           "input": e.get("input", "frames"),
            "vcam": vcam.to_dict(), "R_ref": R_ref.tolist()}
     if csv.exists() and meta_p.exists() and not overwrite and json.loads(meta_p.read_text()).get("key") == key:
         print(f"{csv}: up to date")
@@ -304,11 +306,12 @@ def convert(exp_name: str, target: str, stride: int | None = None, limit: int | 
     mask_dir = sub / f"masks_{vcam.width // 4}x{vcam.height // 4}"
     for d in (img_dir, mask_dir, csv.parent):
         d.mkdir(parents=True, exist_ok=True)
-    rows = list(zip(gt["trajectory"], gt["index"], gt["object"], gt["scale"], gt["T"]))
+    rows = list(zip(gt["trajectory"], gt["index"], gt["t_ns"], gt["object"], gt["scale"], gt["T"]))
     init = (vcam.to_dict(), g["kp"].tolist(), g["c"].tolist(), g["rots"].tolist(), R_ref.tolist(),
             g["vertices"][np.random.default_rng(0).choice(len(g["vertices"]), min(len(g["vertices"]), 20000),
                                                           replace=False)].tolist(),
-            prep["sensor"], prep["domain"] == "real", str(img_dir), str(mask_dir), bool(e.get("gray", True)))
+            prep["sensor"], prep["domain"] == "real", str(img_dir), str(mask_dir), bool(e.get("gray", True)),
+            e.get("input", "frames") == "events")
     out = []
     with get_context("spawn").Pool(workers, _init, init) as pool:
         for r in tqdm(pool.imap(_one, rows, chunksize=16), total=len(rows), desc=f"convert {exp_name}/{target}"):
@@ -425,6 +428,7 @@ def train(exp_name: str, target: str, epochs: int | None = None, max_iters: int 
                  f"({n / max(time.time() - te, 1e-9):.2f} it/s)")
         torch.save({
             "state_dict": model.state_dict(), "cfg": cfg.dump(), "vcam": vcam.to_dict(), "gray": bool(e.get("gray", True)),
+            "input": e.get("input", "frames"),
             "R_ref": canon["R_ref"], "center": canon["center"], "keypoints_net": canon["keypoints_net"],
             "symmetries": canon["symmetries"], "cad": canon["cad"], "cad_corners": canon["cad_corners"],
             "objects": canon["objects"], "experiment": exp_name, "target": target, "train_list": str(e["train_list"]),
@@ -545,10 +549,12 @@ def predict(exp_name: str, run_dir: Path, setting: str | None = None, out_dir: P
             log.info("%s/%s: %s on %d images of %s in %.0f s", exp_name, t, adapt, len(rows), adapt_list.name,
                      time.time() - t0)
     vc = next(iter(models.values())).vcam
+    events = e.get("input", "frames") == "events"
     meta = {"method": "SPNv2", "upstream": "https://github.com/tpark94/spnv2", "commit": UPSTREAM_COMMIT,
             "setting": setting, "experiment": exp_name, "checkpoints": ckpts, "pose_source": pose_source,
-            "input": f"{prep['domain']} {sensor}, undistorted + resampled to a {vc.width}x{vc.height} pinhole "
-                     f"virtual camera, grayscale x3",
+            "input": (f"{prep['domain']} events: time surface of [t - 50 ms, t)" if events else
+                      f"{prep['domain']} {sensor}") + f", undistorted + resampled to a {vc.width}x{vc.height} "
+                     f"pinhole virtual camera" + ("" if events else ", grayscale x3"),
             "vcam": vc.to_dict(), "scale": "translation x the sample's scale (trained on t / scale)",
             "runtime": "warp + network + post-processing + PnP on a decoded frame (JPEG decode excluded)",
             "prepare": prep, "stride": stride, "limit": limit, "adapt": adapt}
@@ -562,8 +568,7 @@ def predict(exp_name: str, run_dir: Path, setting: str | None = None, out_dir: P
     for k, r in enumerate(tqdm(todo.itertuples(), total=len(todo), desc=f"spnv2 {exp_name} -> {run.name}")):
         m = models[route[r.object]]
         traj = trajectory(ds, r.trajectory)
-        rgb = traj.frame(sensor, int(r.index))
-        intr = traj.calibration.intrinsics(sensor)
+        rgb, intr = sensor_image(traj, sensor, r.index, r.t_ns, events)
         torch.cuda.synchronize()
         t0 = time.perf_counter()
         img = m.prepare(rgb, intr)

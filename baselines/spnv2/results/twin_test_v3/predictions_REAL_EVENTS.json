@@ -1,0 +1,83 @@
+{
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "method": "SPNv2",
+  "upstream": "https://github.com/tpark94/spnv2",
+  "commit": "debee80c43f226a22dce857b0a136de62e9e939d",
+  "setting": "REAL_EVENTS",
+  "experiment": "real_events",
+  "checkpoints": {
+    "antena": {
+      "checkpoint": "/home/ricard/osh_dataset/oshd_baselines/work/spnv2/OSHDataset--oshd/runs/real_events/antena/model.pth.tar",
+      "epoch": 20,
+      "iterations": 65860,
+      "n_train": 13172,
+      "train_list": "results/real/real_events_train_v3",
+      "symmetries": [],
+      "n_keypoints": 32
+    },
+    "antena_1_solar": {
+      "checkpoint": "/home/ricard/osh_dataset/oshd_baselines/work/spnv2/OSHDataset--oshd/runs/real_events/antena_1_solar/model.pth.tar",
+      "epoch": 20,
+      "iterations": 105360,
+      "n_train": 21072,
+      "train_list": "results/real/real_events_train_v3",
+      "symmetries": [],
+      "n_keypoints": 32
+    }
+  },
+  "pose_source": "fused",
+  "input": "twin events: time surface of [t - 50 ms, t), undistorted + resampled to a 640x384 pinhole virtual camera",
+  "vcam": {
+    "sensor": "evk4_half",
+    "width": 640,
+    "height": 384,
+    "K": [
+      [
+        847.4,
+        0.0,
+        319.5
+      ],
+      [
+        0.0,
+        847.4,
+        191.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "scale": "translation x the sample's scale (trained on t / scale)",
+  "runtime": "warp + network + post-processing + PnP on a decoded frame (JPEG decode excluded)",
+  "prepare": {
+    "benchmark": "v3",
+    "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+    "domain": "twin",
+    "task": null,
+    "split": "test",
+    "sensor": "rgb",
+    "stride": 10,
+    "min_mask_px": 100,
+    "n_trajectories": 40,
+    "n_samples": 3038,
+    "objects": {
+      "real_antena_1_solar": 1527,
+      "real_antena": 1511
+    }
+  },
+  "stride": 1,
+  "limit": null,
+  "adapt": null,
+  "n_samples": 3038,
+  "n_attempted": 3038,
+  "n_predicted": 3038,
+  "n_no_pose": 0,
+  "heatmap_pose_rate": 0.021724818959842,
+  "wall_s": 187
+}

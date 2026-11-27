@@ -459,6 +459,33 @@ done
   the rendered and the real mockup: closing this gap needs training-time changes (style
   randomisation, background and photometric augmentation), not test-time ones.
 
+#### Event rows: SPNv2 on time surfaces, real ↔ twin (2026-11-27, RTX 3090)
+
+Same pipeline with `input: events` (experiments `real_events`, `twin_events` in
+`configs/experiments.yaml`): the input is the time surface of `baselines/spnv2_events` (events of
+`[t − 50 ms, t)`, τ = 25 ms, log count; `common.time_surface_image`), one network per mockup,
+upstream's recipe (20 epochs, batch 4). Real: the EVK4 (`results/real/real_events_{train,test}_v3`,
+poses in the EVK4 frame). Twin: the sim event camera, pixel-aligned with `rgb`, at the samples of
+`twin_train_v3` / `twin_test_v3`. Both are resampled into **`evk4_half`** (640x384, f 847.4), the
+EVK4 halved: the EVK4 (41 x 24°) is the narrower camera, so the twin's 320x240 events are cropped
+to it and upsampled x3.7. The twin camera sits at the RealSense pose, not the EVK4's, so the twin
+target centre is in this view for 1911 of the 3038 twin test samples.
+
+```bash
+baselines/spnv2/scripts/events_transfer.sh   # convert + train both experiments, predict, sim-eval (14.5 h on one RTX 3090)
+```
+
+| | train → test | e_t [cm] | e_q [°] | S | in-domain reference |
+|---|---|---:|---:|---:|---|
+| Table II, row 6 | real (34 244 samples) → twin (3038) | 58.68 | 82.8 | 2.081 | real events test: 31.76 cm, 41.6°, 0.920 |
+| Table II, row 7 | twin (24 332) → real events (9834) | 67.32 | 52.3 | 1.322 | twin test: 11.38 cm, 22.6°, 0.538 |
+
+On the twin test samples with the target in the EVK4 view: real → twin 61.65 cm, 76.8°, 1.936;
+twin → twin 6.59 cm, 13.7°, 0.321. So the real → twin failure is the domain gap, not the crop. Twin
+→ real transfers better with events than with RGB (52° vs 110°): time surfaces carry edges, not
+the dark real exposure. The real event labels carry the known EVK4 extrinsics offset (a few cm,
+CONTRIBUTING.md), small against these errors. Results: `results/{twin_test_v3,real_events_test_v3}/*_{REAL,TWIN}_EVENTS*`.
+
 ### Limitations of the Table II rows (6 and 7)
 
 What the numbers show: with RGB alone and this training recipe, SPNv2 doesn't transfer between
