@@ -1,0 +1,396 @@
+{
+  "predictions": "predictions_ORACLE_MASK.parquet",
+  "run_dir": "results/sim/sim_3d_approach_test_v3",
+  "prepare": {
+    "benchmark": "v3",
+    "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+    "domain": "sim_3d",
+    "task": "approach",
+    "split": "test",
+    "sensor": "rgb",
+    "stride": 10,
+    "min_mask_px": 100,
+    "n_trajectories": 186,
+    "n_samples": 10751,
+    "objects": {
+      "satellite_mockup": 2138,
+      "gateway": 1754,
+      "iss": 1735,
+      "venus_express": 1418,
+      "cubesat1197890062": 180,
+      "nasa_near_shoemaker": 180,
+      "cubesat1879562783": 180,
+      "cubesat1945867838": 179,
+      "nasa_firefly": 177,
+      "cubesat1899266792": 177,
+      "cubesat648569755": 177,
+      "cubesat147413585": 176,
+      "cubesat211928263": 174,
+      "cubesat1905232101": 174,
+      "cubesat1366036616": 174,
+      "cubesat225234081": 171,
+      "cubesat1388427278": 170,
+      "cubesat1339011763": 170,
+      "cubesat1957604054": 170,
+      "cubesat869209478": 170,
+      "cubesat182675366": 167,
+      "cubesat1272867114": 166,
+      "cubesat1451052134": 164,
+      "cubesat2083625080": 162,
+      "nasa_asteroid_toutatis": 126,
+      "esa_bepi_mtm": 122
+    }
+  },
+  "subset": null,
+  "symmetries": {
+    "iss": [],
+    "gateway": [],
+    "cubesat211928263": [
+      "Rz180"
+    ],
+    "venus_express": [],
+    "cubesat1197890062": [
+      "Rz180"
+    ],
+    "satellite_mockup": [
+      "Rx180",
+      "Ry180",
+      "Rz180"
+    ],
+    "cubesat1388427278": [
+      "Rz180"
+    ],
+    "cubesat1339011763": [
+      "Rz180"
+    ],
+    "cubesat182675366": [
+      "Rz180"
+    ],
+    "cubesat1905232101": [
+      "Rz180"
+    ],
+    "cubesat1957604054": [
+      "Rz180"
+    ],
+    "cubesat225234081": [
+      "Rz180"
+    ],
+    "esa_bepi_mtm": [
+      "Rz180"
+    ],
+    "nasa_asteroid_toutatis": [],
+    "nasa_firefly": [
+      "Ry180"
+    ],
+    "nasa_near_shoemaker": [
+      "Rz180"
+    ],
+    "cubesat1899266792": [
+      "Rz180"
+    ],
+    "cubesat147413585": [
+      "Rz180"
+    ],
+    "cubesat648569755": [
+      "Rz180"
+    ],
+    "cubesat869209478": [
+      "Rz180"
+    ],
+    "cubesat1272867114": [
+      "Rz180"
+    ],
+    "cubesat2083625080": [
+      "Rz180"
+    ],
+    "cubesat1366036616": [
+      "Rz180"
+    ],
+    "cubesat1945867838": [
+      "Rz180"
+    ],
+    "cubesat1879562783": [
+      "Rz180"
+    ],
+    "cubesat1451052134": [
+      "Rz180"
+    ]
+  },
+  "prediction_meta": {
+    "method": "FoundationPose",
+    "upstream": "https://github.com/NVlabs/FoundationPose",
+    "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
+    "weights": {
+      "refiner": "2023-10-28-18-33-37",
+      "scorer": "2024-01-11-20-02-45"
+    },
+    "mode": "per-frame register() (no tracking)",
+    "refine_iters": 5,
+    "mask": "simulator semantic mask of class 'target' (oracle)",
+    "input": "sim rgb + depth, pinhole K",
+    "runtime": "register() only",
+    "max_faces": 100000,
+    "prepare": {
+      "benchmark": "v3",
+      "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+      "domain": "sim_3d",
+      "task": "approach",
+      "split": "test",
+      "sensor": "rgb",
+      "stride": 10,
+      "min_mask_px": 100,
+      "n_trajectories": 186,
+      "n_samples": 10751,
+      "objects": {
+        "satellite_mockup": 2138,
+        "gateway": 1754,
+        "iss": 1735,
+        "venus_express": 1418,
+        "cubesat1197890062": 180,
+        "nasa_near_shoemaker": 180,
+        "cubesat1879562783": 180,
+        "cubesat1945867838": 179,
+        "nasa_firefly": 177,
+        "cubesat1899266792": 177,
+        "cubesat648569755": 177,
+        "cubesat147413585": 176,
+        "cubesat211928263": 174,
+        "cubesat1905232101": 174,
+        "cubesat1366036616": 174,
+        "cubesat225234081": 171,
+        "cubesat1388427278": 170,
+        "cubesat1339011763": 170,
+        "cubesat1957604054": 170,
+        "cubesat869209478": 170,
+        "cubesat182675366": 167,
+        "cubesat1272867114": 166,
+        "cubesat1451052134": 164,
+        "cubesat2083625080": 162,
+        "nasa_asteroid_toutatis": 126,
+        "esa_bepi_mtm": 122
+      }
+    },
+    "setting": "ORACLE_MASK",
+    "stride": 1,
+    "limit": null,
+    "n_samples": 10751,
+    "n_no_depth_in_mask": 1689,
+    "n_no_detection": 0,
+    "n_predicted": 9062,
+    "wall_s": 16278
+  },
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "groups": {
+    "all": {
+      "n_samples": 10751,
+      "n_trajectories": 186,
+      "coverage": 0.842898335038601,
+      "e_t_cm_mean": 298.1771622063102,
+      "e_t_cm_median": 5.6653290476838,
+      "e_q_deg_mean": 48.84309925794318,
+      "e_q_deg_median": 3.261141391302375,
+      "e_q_sym_deg_mean": 21.67106278551227,
+      "e_q_sym_deg_median": 2.435499134381478,
+      "speed_mean": 0.9056975965483426,
+      "speed_sym_mean": 0.43145599482373903,
+      "speed_sym_median": 0.053213166459966814,
+      "add_0.1d": 0.5811552413728955,
+      "adds_0.1d": 0.7787182587666264,
+      "add_sym_0.1d": 0.7008650358106223,
+      "within_5cm_5deg_sym": 0.3492698353641522,
+      "auc_add_0.1d": 0.4983975697397705,
+      "auc_adds_0.1d": 0.6655773064479231,
+      "within_5cm_5deg": 0.25588317365826435,
+      "runtime_ms_median": 1967.0614255592227,
+      "rate_hz": 0.5083725332653029
+    },
+    "kind=cubesat": {
+      "n_samples": 3101,
+      "n_trajectories": 54,
+      "coverage": 0.8394066430183812,
+      "e_t_cm_mean": 6.162054677154754,
+      "e_t_cm_median": 1.1985053340408665,
+      "e_q_deg_mean": 44.16848838206257,
+      "e_q_deg_median": 2.8732143839212236,
+      "e_q_sym_deg_mean": 22.51213032326047,
+      "e_q_sym_deg_median": 2.275236712459771,
+      "speed_mean": 0.7987311870269689,
+      "speed_sym_mean": 0.4207564349100646,
+      "speed_sym_median": 0.0467290520452196,
+      "add_0.1d": 0.582070299903257,
+      "adds_0.1d": 0.8107062237987746,
+      "add_sym_0.1d": 0.673976136730087,
+      "within_5cm_5deg_sym": 0.5807803934214769,
+      "auc_add_0.1d": 0.5134336206570969,
+      "auc_adds_0.1d": 0.6903039769856925,
+      "within_5cm_5deg": 0.5020960980328926,
+      "runtime_ms_median": 1484.1921869665384,
+      "rate_hz": 0.6737671905171843
+    },
+    "kind=gateway": {
+      "n_samples": 1754,
+      "n_trajectories": 30,
+      "coverage": 0.9247434435575826,
+      "e_t_cm_mean": 155.91709497241965,
+      "e_t_cm_median": 44.404513607457,
+      "e_q_deg_mean": 15.627877453557788,
+      "e_q_deg_median": 2.0332553062936722,
+      "e_q_sym_deg_mean": 15.627877453557788,
+      "e_q_sym_deg_median": 2.0332553062936722,
+      "speed_mean": 0.31579539428751746,
+      "speed_sym_mean": 0.31579539428751746,
+      "speed_sym_median": 0.04852637441644737,
+      "add_0.1d": 0.8289623717217788,
+      "adds_0.1d": 0.878563283922463,
+      "add_sym_0.1d": 0.8289623717217788,
+      "within_5cm_5deg_sym": 0.0034207525655644243,
+      "auc_add_0.1d": 0.7151421661113794,
+      "auc_adds_0.1d": 0.7682674122240827,
+      "within_5cm_5deg": 0.0034207525655644243,
+      "runtime_ms_median": 2190.787606872618,
+      "rate_hz": 0.4564568454116439
+    },
+    "kind=iss": {
+      "n_samples": 1735,
+      "n_trajectories": 30,
+      "coverage": 0.5948126801152738,
+      "e_t_cm_mean": 2300.9313397108394,
+      "e_t_cm_median": 839.0744396303123,
+      "e_q_deg_mean": 62.928919123411916,
+      "e_q_deg_median": 14.897612240534052,
+      "e_q_sym_deg_mean": 62.928919123411916,
+      "e_q_sym_deg_median": 14.897612240534052,
+      "speed_mean": 1.3551886895824228,
+      "speed_sym_mean": 1.3551886895824228,
+      "speed_sym_median": 0.33691004297075905,
+      "add_0.1d": 0.30720461095100865,
+      "adds_0.1d": 0.3740634005763689,
+      "add_sym_0.1d": 0.30720461095100865,
+      "within_5cm_5deg_sym": 0.0,
+      "auc_add_0.1d": 0.2151699249681959,
+      "auc_adds_0.1d": 0.2705174915549555,
+      "within_5cm_5deg": 0.0,
+      "runtime_ms_median": 2691.069712396711,
+      "rate_hz": 0.37159944069579065
+    },
+    "kind=satellite_mockup": {
+      "n_samples": 2138,
+      "n_trajectories": 36,
+      "coverage": 0.8882132834424696,
+      "e_t_cm_mean": 7.945372073274716,
+      "e_t_cm_median": 2.570800674252021,
+      "e_q_deg_mean": 103.24541779475666,
+      "e_q_deg_median": 177.12913447006247,
+      "e_q_sym_deg_mean": 7.105559769990188,
+      "e_q_sym_deg_median": 1.9170955165067325,
+      "speed_mean": 1.824154213519875,
+      "speed_sym_mean": 0.14619666753018287,
+      "speed_sym_median": 0.042741314087822904,
+      "add_0.1d": 0.3615528531337699,
+      "adds_0.1d": 0.842843779232928,
+      "add_sym_0.1d": 0.8227315247895229,
+      "within_5cm_5deg_sym": 0.6318989710009355,
+      "auc_add_0.1d": 0.3162589624236023,
+      "auc_adds_0.1d": 0.7377035594996306,
+      "within_5cm_5deg": 0.2871842843779233,
+      "runtime_ms_median": 1933.789606206119,
+      "rate_hz": 0.517119337486713
+    },
+    "kind=usd": {
+      "n_samples": 605,
+      "n_trajectories": 12,
+      "coverage": 0.8115702479338843,
+      "e_t_cm_mean": 43.80351385787903,
+      "e_t_cm_median": 6.009932098616794,
+      "e_q_deg_mean": 32.086566421318956,
+      "e_q_deg_median": 2.115473853222523,
+      "e_q_sym_deg_mean": 17.235437914036968,
+      "e_q_sym_deg_median": 1.877874534062517,
+      "speed_mean": 0.581596867845113,
+      "speed_sym_mean": 0.32239577775625167,
+      "speed_sym_median": 0.0406638404389593,
+      "add_0.1d": 0.7090909090909091,
+      "adds_0.1d": 0.7851239669421488,
+      "add_sym_0.1d": 0.7355371900826446,
+      "within_5cm_5deg_sym": 0.3322314049586777,
+      "auc_add_0.1d": 0.5929805838896748,
+      "auc_adds_0.1d": 0.6993481084390175,
+      "within_5cm_5deg": 0.29421487603305785,
+      "runtime_ms_median": 1576.950402930379,
+      "rate_hz": 0.6341353527300181
+    },
+    "kind=venus_express": {
+      "n_samples": 1418,
+      "n_trajectories": 24,
+      "coverage": 0.9978843441466855,
+      "e_t_cm_mean": 15.538627625958053,
+      "e_t_cm_median": 7.155155291689957,
+      "e_q_deg_mean": 18.047332824614738,
+      "e_q_deg_median": 2.6813329972980635,
+      "e_q_sym_deg_mean": 18.047332824614738,
+      "e_q_sym_deg_median": 2.6813329972980635,
+      "speed_mean": 0.3306901549966604,
+      "speed_sym_mean": 0.3306901549966604,
+      "speed_sym_median": 0.05446903082607562,
+      "add_0.1d": 0.8843441466854725,
+      "adds_0.1d": 0.9809590973201693,
+      "add_sym_0.1d": 0.8843441466854725,
+      "within_5cm_5deg_sym": 0.27926657263751764,
+      "auc_add_0.1d": 0.7782232161639779,
+      "auc_adds_0.1d": 0.8446997773513995,
+      "within_5cm_5deg": 0.27926657263751764,
+      "runtime_ms_median": 2313.220708630979,
+      "rate_hz": 0.4322977034871111
+    },
+    "range_bin=[1.0, 2.0)": {
+      "n_samples": 861,
+      "n_trajectories": 29,
+      "coverage": 0.8780487804878049,
+      "e_t_cm_mean": 6.235170013317396,
+      "e_t_cm_median": 0.9671174132881235,
+      "e_q_deg_mean": 51.57394874296741,
+      "e_q_deg_median": 2.7769356556375016,
+      "e_q_sym_deg_mean": 17.41812489338936,
+      "e_q_sym_deg_median": 2.076523667270544,
+      "speed_mean": 0.9356103027904776,
+      "speed_sym_mean": 0.3394787178841364,
+      "speed_sym_median": 0.042455792703161216,
+      "add_0.1d": 0.5830429732868757,
+      "adds_0.1d": 0.8408826945412311,
+      "add_sym_0.1d": 0.7421602787456446,
+      "within_5cm_5deg_sym": 0.6527293844367015,
+      "auc_add_0.1d": 0.5153887918115561,
+      "auc_adds_0.1d": 0.7278591018428417,
+      "within_5cm_5deg": 0.521486643437863,
+      "runtime_ms_median": 1508.7999692186713,
+      "rate_hz": 0.6627783804355774
+    },
+    "range_bin=[2.0, inf)": {
+      "n_samples": 9890,
+      "n_trajectories": 185,
+      "coverage": 0.8398382204246714,
+      "e_t_cm_mean": 324.7492963380104,
+      "e_t_cm_median": 6.906509761438846,
+      "e_q_deg_mean": 48.594541322633965,
+      "e_q_deg_median": 3.317868253614865,
+      "e_q_sym_deg_mean": 22.058158986625312,
+      "e_q_sym_deg_median": 2.473433531947717,
+      "speed_mean": 0.9029749856743896,
+      "speed_sym_mean": 0.4398276323588149,
+      "speed_sym_median": 0.05412013657737906,
+      "add_0.1d": 0.5809908998988877,
+      "adds_0.1d": 0.7733063700707785,
+      "add_sym_0.1d": 0.6972699696663296,
+      "within_5cm_5deg_sym": 0.3228513650151668,
+      "auc_add_0.1d": 0.49691835414787894,
+      "auc_adds_0.1d": 0.6601552007012068,
+      "within_5cm_5deg": 0.23276036400404448,
+      "runtime_ms_median": 1999.2486867122352,
+      "rate_hz": 0.5001878989074141
+    }
+  }
+}
