@@ -1,0 +1,18 @@
+{
+ "benchmark": "v3",
+ "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+ "domain": "real",
+ "task": null,
+ "split": "test",
+ "sensor": "realsense_color",
+ "stride": 1,
+ "n_trajectories": 16,
+ "n_samples": 14594,
+ "objects": {
+  "antena_1_solar": 10853,
+  "antena": 3741
+ },
+ "variant": "isolated",
+ "benchmark_variant": "v4 (Hub 8721c61), oshd 1.3.0 variant isolated",
+ "note": "same samples and GT as results/real/real_realsense_color_test_v3; frames read from <root>/isolated (rows identical: same timestamps, same calibration)"
+}

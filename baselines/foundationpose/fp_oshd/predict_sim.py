@@ -43,6 +43,9 @@ def parse_args(argv=None):
                     help="shared sample list of `oshd-bench sim-prepare` (samples.parquet, objects.json)")
     ap.add_argument("--out-dir", default=None, help="default: results/<run dir name>/ in this folder")
     ap.add_argument("--setting", default="ORACLE_MASK", help="name of the output (mask source)")
+    ap.add_argument("--detections", default=None,
+                    help="detections parquet (baselines/detector `detector.lists predict`): its top-1 mask "
+                         "replaces the oracle semantic mask; samples without a detection get no prediction")
     ap.add_argument("--refine-iters", type=int, default=5, help="refiner iterations in register() (upstream: 5)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N samples (smoke tests)")
     ap.add_argument("--stride", type=int, default=1, help="every N-th sample")
@@ -104,10 +107,18 @@ def main(argv=None) -> int:
             "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
             "weights": {"refiner": "2023-10-28-18-33-37", "scorer": "2024-01-11-20-02-45"},
             "mode": "per-frame register() (no tracking)", "refine_iters": a.refine_iters,
-            "mask": "simulator semantic mask of class 'target' (oracle)", "input": "sim rgb + depth, pinhole K",
+            "mask": (f"detected (top-1 of {a.detections})" if a.detections else
+                     "simulator semantic mask of class 'target' (oracle)"), "input": "sim rgb + depth, pinhole K",
             "runtime": "register() only", "prepare": prep, "setting": a.setting, "stride": a.stride,
             "limit": a.limit}
     writer = PoseWriter(out, meta)
+    dets = None
+    if a.detections:
+        from oshd_bench.predictions import rle_to_mask
+
+        d = pd.read_parquet(a.detections).sort_values("score", ascending=False)
+        dets = {(r.trajectory, int(r.t_ns)): r.mask_rle for r in d.drop_duplicates(["trajectory", "t_ns"]).itertuples()}
+    n_nodet = 0
     done: set = set()
     if a.resume and out.exists():
         old = pd.read_parquet(out)
@@ -144,7 +155,14 @@ def main(argv=None) -> int:
         rgb = traj.frame(SENSOR, int(s.index))
         depth = traj.depth(int(s.index)).astype(np.float32)
         depth[~np.isfinite(depth)] = 0
-        mask = traj.frame("semantic", int(s.index)) == traj.semantic_classes["target"]
+        if dets is not None:
+            rle = dets.get((s.trajectory, int(s.t_ns)))
+            if rle is None:
+                n_nodet += 1  # no detection: no prediction
+                continue
+            mask = rle_to_mask(rle)
+        else:
+            mask = traj.frame("semantic", int(s.index)) == traj.semantic_classes["target"]
         if int(((depth >= 0.001) & mask).sum()) < 4:
             n_skip += 1  # upstream would only guess a translation: no prediction
             continue
@@ -166,7 +184,7 @@ def main(argv=None) -> int:
             cv2.imwrite(str(dbg / f"{s.trajectory}_{int(s.index):05d}.jpg"), img)
         if n_done % a.save_every == 0:
             writer.save()
-    writer.meta.update({"n_samples": len(samples), "n_no_depth_in_mask": n_skip, "n_predicted": len(writer),
+    writer.meta.update({"n_samples": len(samples), "n_no_depth_in_mask": n_skip, "n_no_detection": n_nodet, "n_predicted": len(writer),
                         "wall_s": round(time.time() - t_start)})
     print(f"{len(writer)} poses / {len(samples)} samples ({n_skip} without depth in the mask) -> {writer.save()}")
     return 0

@@ -11,7 +11,9 @@ thrust. One thread per connection (one per simulator process); inference is seri
 ``--policy estimator`` (``--student <estimator.pt>``) is the learned estimator -> PPO pipeline:
 the target centre from the estimator (``estimator.py``), fused over time
 (``modular.StaticTargetFilter``), gives the docking goal of the PPO teacher; it turns in place
-while it has no estimate. ``--policy teacher`` runs the PPO teacher (``teacher.py``) on the privileged observation terms the
+while it has no estimate. With several ``--student`` estimators (late fusion), each one that
+sees the target is a measurement of the same step, fused one after the other by the filter's
+Kalman update weighted by its own calibrated std (and outlier gate). ``--policy teacher`` runs the PPO teacher (``teacher.py``) on the privileged observation terms the
 bridge forwards (a bridge check: it must dock like the teacher inside SRB).
 """
 
@@ -82,13 +84,14 @@ class Policy:
         if self.kind == "student":
             from .bc import load_student
 
-            self.model = load_student(a.student, a.device)
+            self.model = load_student(a.student[0], a.device)
         elif self.kind == "estimator":
             from .estimator import load_estimator
             from .teacher import Teacher
 
             self.teacher = Teacher().to(a.device).eval()
-            self.model = load_estimator(a.student, a.device)
+            self.models = [load_estimator(p, a.device) for p in a.student]
+            self.model = self.models[0]
             self.envs: list | None = None
             self.oracle_goal = a.oracle_goal
             self.log_path, self.plog = a.perception_log, {}
@@ -104,14 +107,14 @@ class Policy:
             if self.kind == "perception":  # the student's goal-term head feeds the teacher
                 from .bc import load_student
 
-                self.model = load_student(a.student, a.device)
+                self.model = load_student(a.student[0], a.device)
                 self.prev_cmd = None
                 self.oracle_goal = a.oracle_goal
                 self.log_path, self.plog = a.perception_log, {}
             if self.kind == "shadow":  # the teacher drives, the student only predicts (logged)
                 from .bc import load_student
 
-                self.model = load_student(a.student, a.device)
+                self.model = load_student(a.student[0], a.device)
                 self.log = {"student": [], "teacher": [], "t_ns": [], "goal_pred": [], "goal_true": []}
                 self.log_path = a.shadow_log
 
@@ -217,11 +220,15 @@ def _estimate_then_control(self, msg: dict) -> np.ndarray:
     n = len(msg["command"])
     if self.envs is None or len(self.envs) != n:
         self.envs = [(StaticTargetFilter(**self.filter_kw), GoalTracker()) for _ in range(n)]
+    meas = []  # per estimator: centre (base frame), per-axis std, in view
     with torch.no_grad():
-        s = student_inputs(msg, self.model.modalities, self.device)
-        mu, sd = self.model(s)
-        visible = (self.model.vis_logit > 0).cpu().numpy()
-    mu, sd = mu.cpu().numpy().astype(np.float64), sd.cpu().numpy().astype(np.float64)
+        mods = sorted({m for model in self.models for m in model.modalities})
+        s_all = student_inputs(msg, mods, self.device)
+        for model in self.models:
+            mu, sd = model({m: s_all[m] for m in model.modalities})
+            meas.append((mu.cpu().numpy().astype(np.float64), sd.cpu().numpy().astype(np.float64),
+                         (model.vis_logit > 0).cpu().numpy()))
+    mu, sd, visible = meas[0]
     terms_all = {k: np.asarray(v, np.float32).copy() for k, v in msg["proprio"].items()}
     for e, (filt, goal) in enumerate(self.envs):
         if bool(np.asarray(msg["new_episode"])[e]):
@@ -229,7 +236,8 @@ def _estimate_then_control(self, msg: dict) -> np.ndarray:
             filt.waited = 0
             goal.reset()
         rp = np.asarray(msg["robot_pose"][e], float)
-        centre_w = rp[:3] + R.from_quat(rp[3:]).apply(mu[e])
+        R_rp = R.from_quat(rp[3:])
+        centre_w = rp[:3] + R_rp.apply(mu[e])
         sd_e = float(np.max(sd[e, :2])) if visible[e] else np.inf  # not in view: no measurement
         if self.oracle_goal:  # check: the simulator's target centre through the same path
             centre_w, sd_e = np.asarray(msg["privileged"]["target_center"][e], float), 0.01
@@ -243,6 +251,9 @@ def _estimate_then_control(self, msg: dict) -> np.ndarray:
                 np.savez(self.log_path, **{k: np.asarray(v) for k, v in self.plog.items()})
         was = filt.x is not None
         x = filt.update(centre_w, sd_e)
+        for mu_k, sd_k, vis_k in meas[1:]:  # late fusion: further sensors of the same step
+            sd_ke = float(np.max(sd_k[e, :2])) if vis_k[e] else np.inf
+            x = filt.update(rp[:3] + R_rp.apply(mu_k[e]), sd_ke, predict=False)
         if self.log_path:
             self.plog.setdefault("centre_filt", []).append(np.full(3, np.nan) if x is None else x.copy())
             self.plog.setdefault("visible", []).append(bool(visible[e]))
@@ -269,7 +280,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="policy-server", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--policy", choices=["student", "teacher", "zero", "shadow", "perception", "estimator"], default="student")
-    ap.add_argument("--student", default=None)
+    ap.add_argument("--student", default=None, nargs="+",
+                    help="checkpoint; several estimators with --policy estimator: late fusion")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=5555)
     ap.add_argument("--device", default="cuda")
@@ -321,7 +333,7 @@ def main(argv=None) -> int:
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer((a.host, a.port), Handler) as srv:
         srv.daemon_threads = True
-        print(f"policy server ({a.policy} {a.student or ''}) on {a.host}:{a.port}", flush=True)
+        print(f"policy server ({a.policy} {' '.join(a.student or [])}) on {a.host}:{a.port}", flush=True)
         srv.serve_forever()
     return 0
 

@@ -51,6 +51,9 @@ def parse_args(argv=None):
                     help="labels: oshd's label mesh (simplified, colours only if it is the file); full: the textured "
                          "mesh file of the object (obj.mesh_path), as the simulated twin renders it")
     ap.add_argument("--refine-iters", type=int, default=5, help="refiner iterations in register() (upstream: 5)")
+    ap.add_argument("--depth-bias", default=None,
+                    help="corrections.json of oshd-isolate (e.g. <root>/isolated/isolate/corrections.json): correct "
+                         "the RealSense depth by its per-trajectory disparity bias before registering it")
     ap.add_argument("--min-score", type=float, default=0.0, help="ignore detections below this score")
     ap.add_argument("--limit", type=int, default=None, help="only the first N samples (smoke tests)")
     ap.add_argument("--stride", type=int, default=1, help="every N-th sample")
@@ -97,6 +100,8 @@ def main(argv=None) -> int:
     det_meta_p = det_file.with_suffix(".json")
     det_meta = json.loads(det_meta_p.read_text()) if det_meta_p.exists() else {}
 
+    bias = json.loads(Path(a.depth_bias).read_text())["disparity_bias"] if a.depth_bias else {}
+
     set_seed(a.seed)
     scorer, refiner = ScorePredictor(), PoseRefinePredictor()
     glctx = dr.RasterizeCudaContext()
@@ -121,7 +126,10 @@ def main(argv=None) -> int:
             "detector": a.detector, "detector_setting": det_setting, "detections": str(det_file),
             "detector_meta": det_meta, "input": "realsense_color RGB + realsense_depth registered into colour, "
             "undistorted (same K)", "runtime": "detector + undistort + register (+ ICP); excludes decoding and "
-            "depth registration", "split": a.split, "domain": a.domain}
+            "depth registration", "split": a.split, "domain": a.domain, "sample_stride": a.stride,
+            **({"depth_bias": {"source": a.depth_bias, "model": "z = z_meas / (1 + b z_meas)",
+                               "b_per_m": {t: bias.get(t, 0.0) for t in sorted(samples["trajectory"].unique())}}}
+               if a.depth_bias else {})}
     writers = {m: PoseWriter(prediction_path(res, MODALITY, m, a.setting, a.domain, a.split),
                              {**meta, "row": m, **({"icp": "Open3D point-to-plane, Tukey, 2/1/0.5 cm, visible CAD "
                                                    "points vs masked depth"} if m.endswith("icp") else {})})
@@ -141,7 +149,7 @@ def main(argv=None) -> int:
         n_det += 1
         traj = ds[s.trajectory]
         intr = traj.calibration.intrinsics(SENSOR)
-        depth = depth_in_camera(traj, SENSOR, int(s.t_ns))
+        depth = depth_in_camera(traj, SENSOR, int(s.t_ns), disparity_bias=bias.get(s.trajectory, 0.0))
         if depth is None:
             continue
         n_depth += 1

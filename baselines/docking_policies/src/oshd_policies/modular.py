@@ -84,8 +84,10 @@ class StaticTargetFilter:
         self.pending: list[tuple[np.ndarray, float]] = []
         self.stats = {"fused": 0, "rejected": 0, "skipped": 0, "resets": 0}
 
-    def update(self, centre_w: np.ndarray | None, sd: float) -> np.ndarray | None:
-        if self.x is not None:
+    def update(self, centre_w: np.ndarray | None, sd: float, predict: bool = True) -> np.ndarray | None:
+        """``predict=False`` fuses a further measurement of the same step (several sensors):
+        the process noise is added once per step, on the first call."""
+        if self.x is not None and predict:
             self.P += self.q ** 2
         if centre_w is None or not np.isfinite(sd) or sd > self.max_sd:
             self.stats["skipped"] += 1

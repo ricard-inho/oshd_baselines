@@ -1,0 +1,1003 @@
+{
+  "satellite_mockup": {
+    "cad": "models/sim/satellite_mockup/model.obj",
+    "source": "satellite_mockup.usdz",
+    "kind": "satellite_mockup",
+    "extent_m": [
+      0.3076,
+      1.2998,
+      0.3
+    ],
+    "diameter_m": 1.3689756180597228,
+    "n_vertices": 118565,
+    "n_faces": 42009
+  },
+  "venus_express": {
+    "cad": "models/sim/venus_express/model.obj",
+    "source": "venus_express.usdz",
+    "kind": "venus_express",
+    "extent_m": [
+      8.0,
+      2.5572,
+      3.2056
+    ],
+    "diameter_m": 8.989735625402728,
+    "n_vertices": 407742,
+    "n_faces": 135914
+  },
+  "cubesat232586219": {
+    "cad": "models/sim/cubesat232586219/model.obj",
+    "source": "cubesat232586219.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4436,
+      0.2347,
+      0.1327
+    ],
+    "diameter_m": 0.5191153598382541,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1748007836": {
+    "cad": "models/sim/cubesat1748007836/model.obj",
+    "source": "cubesat1748007836.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      1.0914,
+      0.4525,
+      0.2436
+    ],
+    "diameter_m": 1.2063285739697953,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "gateway": {
+    "cad": "models/sim/gateway/model.obj",
+    "source": "gateway.usdz",
+    "kind": "gateway",
+    "extent_m": [
+      21.047,
+      14.1591,
+      42.9875
+    ],
+    "diameter_m": 49.9137283184296,
+    "n_vertices": 282651,
+    "n_faces": 94217
+  },
+  "iss": {
+    "cad": "models/sim/iss/model.obj",
+    "source": "iss.usdz",
+    "kind": "iss",
+    "extent_m": [
+      111.9884,
+      58.6267,
+      68.7842
+    ],
+    "diameter_m": 143.90885409657972,
+    "n_vertices": 742587,
+    "n_faces": 247529
+  },
+  "cubesat1263471559": {
+    "cad": "models/sim/cubesat1263471559/model.obj",
+    "source": "cubesat1263471559.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      1.3541,
+      0.5718,
+      0.31
+    ],
+    "diameter_m": 1.5022031703255054,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat231736037": {
+    "cad": "models/sim/cubesat231736037/model.obj",
+    "source": "cubesat231736037.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      1.0056,
+      1.0056,
+      0.2721
+    ],
+    "diameter_m": 1.4479301753413387,
+    "n_vertices": 504,
+    "n_faces": 252
+  },
+  "cubesat1678875166": {
+    "cad": "models/sim/cubesat1678875166/model.obj",
+    "source": "cubesat1678875166.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.7078,
+      0.3322,
+      0.3015
+    ],
+    "diameter_m": 0.8379581885517916,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1236406086": {
+    "cad": "models/sim/cubesat1236406086/model.obj",
+    "source": "cubesat1236406086.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.8295,
+      0.3796,
+      0.2803
+    ],
+    "diameter_m": 0.9543088544936592,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat445170843": {
+    "cad": "models/sim/cubesat445170843/model.obj",
+    "source": "cubesat445170843.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      1.5246,
+      0.6158,
+      0.3559
+    ],
+    "diameter_m": 1.6823860350573527,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat861888097": {
+    "cad": "models/sim/cubesat861888097/model.obj",
+    "source": "cubesat861888097.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4719,
+      0.2319,
+      0.127
+    ],
+    "diameter_m": 0.5409044248783698,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat193826911": {
+    "cad": "models/sim/cubesat193826911/model.obj",
+    "source": "cubesat193826911.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4529,
+      0.2242,
+      0.1513
+    ],
+    "diameter_m": 0.5274722508871912,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat196563188": {
+    "cad": "models/sim/cubesat196563188/model.obj",
+    "source": "cubesat196563188.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.8376,
+      0.3768,
+      0.2172
+    ],
+    "diameter_m": 0.9438249980541944,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat473700257": {
+    "cad": "models/sim/cubesat473700257/model.obj",
+    "source": "cubesat473700257.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.1866,
+      0.2968,
+      0.1303
+    ],
+    "diameter_m": 0.37398348897778894,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1505641080": {
+    "cad": "models/sim/cubesat1505641080/model.obj",
+    "source": "cubesat1505641080.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.662,
+      0.662,
+      0.233
+    ],
+    "diameter_m": 0.9648290210581354,
+    "n_vertices": 504,
+    "n_faces": 252
+  },
+  "cubesat837953225": {
+    "cad": "models/sim/cubesat837953225/model.obj",
+    "source": "cubesat837953225.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4376,
+      1.0405,
+      0.2588
+    ],
+    "diameter_m": 1.1580900657565454,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat195360604": {
+    "cad": "models/sim/cubesat195360604/model.obj",
+    "source": "cubesat195360604.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.7082,
+      0.3391,
+      0.2901
+    ],
+    "diameter_m": 0.8371024685192369,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat707717709": {
+    "cad": "models/sim/cubesat707717709/model.obj",
+    "source": "cubesat707717709.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4236,
+      0.2215,
+      0.1273
+    ],
+    "diameter_m": 0.49462054033875297,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1735248851": {
+    "cad": "models/sim/cubesat1735248851/model.obj",
+    "source": "cubesat1735248851.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4414,
+      0.2255,
+      0.143
+    ],
+    "diameter_m": 0.5158867621639461,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat1646950506": {
+    "cad": "models/sim/cubesat1646950506/model.obj",
+    "source": "cubesat1646950506.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      1.0631,
+      0.4426,
+      0.2201
+    ],
+    "diameter_m": 1.1724338210069685,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat378603591": {
+    "cad": "models/sim/cubesat378603591/model.obj",
+    "source": "cubesat378603591.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.6232,
+      1.3021,
+      0.4748
+    ],
+    "diameter_m": 1.5196247156794997,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat471017744": {
+    "cad": "models/sim/cubesat471017744/model.obj",
+    "source": "cubesat471017744.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.254,
+      0.5562,
+      0.1516
+    ],
+    "diameter_m": 0.6299299522907289,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "nasa_asteroid_1996_hw1": {
+    "cad": "models/sim/nasa_asteroid_1996_hw1/model.obj",
+    "source": "nasa_asteroid_1996_hw1.usdz",
+    "kind": "usd",
+    "extent_m": [
+      10.0,
+      3.9505,
+      4.3394
+    ],
+    "diameter_m": 11.59469654365357,
+    "n_vertices": 1392,
+    "n_faces": 2780
+  },
+  "esa_iso": {
+    "cad": "models/sim/esa_iso/model.obj",
+    "source": "esa_iso.usdz",
+    "kind": "usd",
+    "extent_m": [
+      2.3559,
+      2.1043,
+      5.3
+    ],
+    "diameter_m": 6.169954553063418,
+    "n_vertices": 35463,
+    "n_faces": 11821
+  },
+  "esa_philae": {
+    "cad": "models/sim/esa_philae/model.obj",
+    "source": "esa_philae.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.8109,
+      2.0,
+      0.8316
+    ],
+    "diameter_m": 2.8232579464682286,
+    "n_vertices": 59947,
+    "n_faces": 29465
+  },
+  "esa_67p": {
+    "cad": "models/sim/esa_67p/model.obj",
+    "source": "esa_67p.usdz",
+    "kind": "usd",
+    "extent_m": [
+      9.9995,
+      8.5593,
+      7.6875
+    ],
+    "diameter_m": 15.243028873883597,
+    "n_vertices": 901559,
+    "n_faces": 300543
+  },
+  "nasa_acrimsat_a": {
+    "cad": "models/sim/nasa_acrimsat_a/model.obj",
+    "source": "nasa_acrimsat_a.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.7982,
+      1.7982,
+      0.7335
+    ],
+    "diameter_m": 2.646730940065499,
+    "n_vertices": 34653,
+    "n_faces": 11551
+  },
+  "esa_venus_express": {
+    "cad": "models/sim/esa_venus_express/model.obj",
+    "source": "esa_venus_express.usdz",
+    "kind": "usd",
+    "extent_m": [
+      8.0,
+      2.5572,
+      3.2056
+    ],
+    "diameter_m": 8.989722348957613,
+    "n_vertices": 407734,
+    "n_faces": 135914
+  },
+  "esa_bepi_mtm": {
+    "cad": "models/sim/esa_bepi_mtm/model.obj",
+    "source": "esa_bepi_mtm.usdz",
+    "kind": "usd",
+    "extent_m": [
+      30.0,
+      2.3435,
+      3.46
+    ],
+    "diameter_m": 30.28966358267163,
+    "n_vertices": 110796,
+    "n_faces": 36932
+  },
+  "esa_cassini": {
+    "cad": "models/sim/esa_cassini/model.obj",
+    "source": "esa_cassini.usdz",
+    "kind": "usd",
+    "extent_m": [
+      4.4099,
+      6.8,
+      4.956
+    ],
+    "diameter_m": 9.499979250438392,
+    "n_vertices": 62146,
+    "n_faces": 25064
+  },
+  "esa_cheops": {
+    "cad": "models/sim/esa_cheops/model.obj",
+    "source": "esa_cheops.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.2417,
+      1.6,
+      1.4773
+    ],
+    "diameter_m": 2.5068590770156987,
+    "n_vertices": 9829,
+    "n_faces": 4735
+  },
+  "esa_bepi_mcs": {
+    "cad": "models/sim/esa_bepi_mcs/model.obj",
+    "source": "esa_bepi_mcs.usdz",
+    "kind": "usd",
+    "extent_m": [
+      30.0,
+      6.1678,
+      8.3822
+    ],
+    "diameter_m": 31.75378250614399,
+    "n_vertices": 334608,
+    "n_faces": 111536
+  },
+  "esa_proba_3": {
+    "cad": "models/sim/esa_proba_3/model.obj",
+    "source": "esa_proba_3.usdz",
+    "kind": "usd",
+    "extent_m": [
+      4.0,
+      1.7178,
+      0.8963
+    ],
+    "diameter_m": 4.444547885333782,
+    "n_vertices": 128377,
+    "n_faces": 66529
+  },
+  "nasa_asteroid_bennu": {
+    "cad": "models/sim/nasa_asteroid_bennu/model.obj",
+    "source": "nasa_asteroid_bennu.usdz",
+    "kind": "usd",
+    "extent_m": [
+      9.7101,
+      10.0,
+      9.7827
+    ],
+    "diameter_m": 17.029015898439344,
+    "n_vertices": 24578,
+    "n_faces": 49152
+  },
+  "nasa_asteroid_golevka": {
+    "cad": "models/sim/nasa_asteroid_golevka/model.obj",
+    "source": "nasa_asteroid_golevka.usdz",
+    "kind": "usd",
+    "extent_m": [
+      7.1336,
+      8.3486,
+      10.0
+    ],
+    "diameter_m": 14.852190073289663,
+    "n_vertices": 2048,
+    "n_faces": 4092
+  },
+  "nasa_asteroid_itokawa": {
+    "cad": "models/sim/nasa_asteroid_itokawa/model.obj",
+    "source": "nasa_asteroid_itokawa.usdz",
+    "kind": "usd",
+    "extent_m": [
+      10.0,
+      9.2591,
+      2.7464
+    ],
+    "diameter_m": 13.902289329337526,
+    "n_vertices": 100186,
+    "n_faces": 200364
+  },
+  "nasa_clementine": {
+    "cad": "models/sim/nasa_clementine/model.obj",
+    "source": "nasa_clementine.usdz",
+    "kind": "usd",
+    "extent_m": [
+      4.1317,
+      1.6014,
+      2.1796
+    ],
+    "diameter_m": 4.938261916193591,
+    "n_vertices": 27672,
+    "n_faces": 9224
+  },
+  "nasa_cloudsat_a": {
+    "cad": "models/sim/nasa_cloudsat_a/model.obj",
+    "source": "nasa_cloudsat_a.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.9913,
+      5.5,
+      2.4474
+    ],
+    "diameter_m": 6.3407475590441225,
+    "n_vertices": 64967,
+    "n_faces": 73915
+  },
+  "nasa_cubesat_1_ru_generic": {
+    "cad": "models/sim/nasa_cubesat_1_ru_generic/model.obj",
+    "source": "nasa_cubesat_1_ru_generic.usdz",
+    "kind": "usd",
+    "extent_m": [
+      0.25,
+      0.1058,
+      0.1252
+    ],
+    "diameter_m": 0.2989575616705488,
+    "n_vertices": 70710,
+    "n_faces": 23570
+  },
+  "nasa_cubesat_mirata": {
+    "cad": "models/sim/nasa_cubesat_mirata/model.obj",
+    "source": "nasa_cubesat_mirata.usdz",
+    "kind": "usd",
+    "extent_m": [
+      0.1319,
+      0.112,
+      0.45
+    ],
+    "diameter_m": 0.4821232594472082,
+    "n_vertices": 257934,
+    "n_faces": 85978
+  },
+  "nasa_cygnss": {
+    "cad": "models/sim/nasa_cygnss/model.obj",
+    "source": "nasa_cygnss.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.5905,
+      0.2442,
+      0.5121
+    ],
+    "diameter_m": 1.688630244331778,
+    "n_vertices": 22014,
+    "n_faces": 7338
+  },
+  "nasa_eo_1": {
+    "cad": "models/sim/nasa_eo_1/model.obj",
+    "source": "nasa_eo_1.usdz",
+    "kind": "usd",
+    "extent_m": [
+      4.2239,
+      5.0,
+      1.6589
+    ],
+    "diameter_m": 6.752313244469929,
+    "n_vertices": 28449,
+    "n_faces": 37775
+  },
+  "nasa_firefly": {
+    "cad": "models/sim/nasa_firefly/model.obj",
+    "source": "nasa_firefly.usdz",
+    "kind": "usd",
+    "extent_m": [
+      0.3143,
+      0.4,
+      0.3143
+    ],
+    "diameter_m": 0.5979980506255853,
+    "n_vertices": 63743,
+    "n_faces": 25202
+  },
+  "nasa_ibex": {
+    "cad": "models/sim/nasa_ibex/model.obj",
+    "source": "nasa_ibex.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.1813,
+      1.1235,
+      0.9804
+    ],
+    "diameter_m": 1.9023108627319563,
+    "n_vertices": 26928,
+    "n_faces": 8976
+  },
+  "nasa_icesat_b": {
+    "cad": "models/sim/nasa_icesat_b/model.obj",
+    "source": "nasa_icesat_b.usdz",
+    "kind": "usd",
+    "extent_m": [
+      3.4394,
+      7.5,
+      2.5387
+    ],
+    "diameter_m": 8.632736674056495,
+    "n_vertices": 85308,
+    "n_faces": 28436
+  },
+  "nasa_icon": {
+    "cad": "models/sim/nasa_icon/model.obj",
+    "source": "nasa_icon.usdz",
+    "kind": "usd",
+    "extent_m": [
+      1.0889,
+      4.0,
+      2.2046
+    ],
+    "diameter_m": 4.69532063702278,
+    "n_vertices": 900000,
+    "n_faces": 300000
+  },
+  "nasa_juno_a": {
+    "cad": "models/sim/nasa_juno_a/model.obj",
+    "source": "nasa_juno_a.usdz",
+    "kind": "usd",
+    "extent_m": [
+      19.1369,
+      20.1,
+      4.6149
+    ],
+    "diameter_m": 28.134109245459076,
+    "n_vertices": 51372,
+    "n_faces": 17124
+  },
+  "nasa_landsat_8": {
+    "cad": "models/sim/nasa_landsat_8/model.obj",
+    "source": "nasa_landsat_8.usdz",
+    "kind": "usd",
+    "extent_m": [
+      3.9732,
+      9.8,
+      8.0233
+    ],
+    "diameter_m": 13.274039979096719,
+    "n_vertices": 256092,
+    "n_faces": 85364
+  },
+  "nasa_llcd": {
+    "cad": "models/sim/nasa_llcd/model.obj",
+    "source": "nasa_llcd.usdz",
+    "kind": "usd",
+    "extent_m": [
+      26.0,
+      7.7877,
+      5.9368
+    ],
+    "diameter_m": 27.782970055235058,
+    "n_vertices": 548454,
+    "n_faces": 182818
+  },
+  "nasa_maven_b": {
+    "cad": "models/sim/nasa_maven_b/model.obj",
+    "source": "nasa_maven_b.usdz",
+    "kind": "usd",
+    "extent_m": [
+      13.1261,
+      8.2158,
+      5.4201
+    ],
+    "diameter_m": 16.406448456035083,
+    "n_vertices": 134745,
+    "n_faces": 44915
+  },
+  "nasa_sac_c": {
+    "cad": "models/sim/nasa_sac_c/model.obj",
+    "source": "nasa_sac_c.usdz",
+    "kind": "usd",
+    "extent_m": [
+      3.0,
+      1.1683,
+      2.2861
+    ],
+    "diameter_m": 3.948554906342319,
+    "n_vertices": 10873,
+    "n_faces": 14931
+  },
+  "nasa_tdrs_a": {
+    "cad": "models/sim/nasa_tdrs_a/model.obj",
+    "source": "nasa_tdrs_a.usdz",
+    "kind": "usd",
+    "extent_m": [
+      17.4,
+      9.1772,
+      8.8091
+    ],
+    "diameter_m": 21.55414693189737,
+    "n_vertices": 2001,
+    "n_faces": 2960
+  },
+  "nasa_tdrs_b": {
+    "cad": "models/sim/nasa_tdrs_b/model.obj",
+    "source": "nasa_tdrs_b.usdz",
+    "kind": "usd",
+    "extent_m": [
+      21.1206,
+      13.1096,
+      5.7585
+    ],
+    "diameter_m": 25.51673218749893,
+    "n_vertices": 60042,
+    "n_faces": 20014
+  },
+  "nasa_themis": {
+    "cad": "models/sim/nasa_themis/model.obj",
+    "source": "nasa_themis.usdz",
+    "kind": "usd",
+    "extent_m": [
+      6.0863,
+      6.0898,
+      7.2067
+    ],
+    "diameter_m": 11.227865218805576,
+    "n_vertices": 34272,
+    "n_faces": 11424
+  },
+  "cubesat84661008": {
+    "cad": "models/sim/cubesat84661008/model.obj",
+    "source": "cubesat84661008.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.7456,
+      0.3496,
+      0.2899
+    ],
+    "diameter_m": 0.8729772802427335,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1590713670": {
+    "cad": "models/sim/cubesat1590713670/model.obj",
+    "source": "cubesat1590713670.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.2059,
+      0.3483,
+      0.1155
+    ],
+    "diameter_m": 0.4207929418466997,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat1958464102": {
+    "cad": "models/sim/cubesat1958464102/model.obj",
+    "source": "cubesat1958464102.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.3023,
+      0.5497,
+      0.2533
+    ],
+    "diameter_m": 0.6765839290235913,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat709978367": {
+    "cad": "models/sim/cubesat709978367/model.obj",
+    "source": "cubesat709978367.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.574,
+      0.574,
+      0.2314
+    ],
+    "diameter_m": 0.84405625964387,
+    "n_vertices": 632,
+    "n_faces": 316
+  },
+  "cubesat1000733288": {
+    "cad": "models/sim/cubesat1000733288/model.obj",
+    "source": "cubesat1000733288.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.8043,
+      0.8043,
+      0.3271
+    ],
+    "diameter_m": 1.1835107557128495,
+    "n_vertices": 632,
+    "n_faces": 316
+  },
+  "cubesat589732451": {
+    "cad": "models/sim/cubesat589732451/model.obj",
+    "source": "cubesat589732451.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.3089,
+      0.1961,
+      0.1211
+    ],
+    "diameter_m": 0.38540015807988454,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat182952622": {
+    "cad": "models/sim/cubesat182952622/model.obj",
+    "source": "cubesat182952622.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.8265,
+      0.3827,
+      0.2283
+    ],
+    "diameter_m": 0.9389652079028274,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat2007677135": {
+    "cad": "models/sim/cubesat2007677135/model.obj",
+    "source": "cubesat2007677135.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.9207,
+      0.9207,
+      0.3417
+    ],
+    "diameter_m": 1.3461791450605674,
+    "n_vertices": 632,
+    "n_faces": 316
+  },
+  "cubesat1457271242": {
+    "cad": "models/sim/cubesat1457271242/model.obj",
+    "source": "cubesat1457271242.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.3977,
+      0.9395,
+      0.3134
+    ],
+    "diameter_m": 1.0672475440295002,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1901947607": {
+    "cad": "models/sim/cubesat1901947607/model.obj",
+    "source": "cubesat1901947607.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.3575,
+      0.3575,
+      0.1294
+    ],
+    "diameter_m": 0.5218330982996383,
+    "n_vertices": 504,
+    "n_faces": 252
+  },
+  "cubesat744059442": {
+    "cad": "models/sim/cubesat744059442/model.obj",
+    "source": "cubesat744059442.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4596,
+      0.2367,
+      0.11
+    ],
+    "diameter_m": 0.5285372657173759,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat366565137": {
+    "cad": "models/sim/cubesat366565137/model.obj",
+    "source": "cubesat366565137.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4409,
+      0.2282,
+      0.1469
+    ],
+    "diameter_m": 0.5177514757883361,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat259331428": {
+    "cad": "models/sim/cubesat259331428/model.obj",
+    "source": "cubesat259331428.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.3038,
+      0.6213,
+      0.1762
+    ],
+    "diameter_m": 0.7137393074988935,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat213491634": {
+    "cad": "models/sim/cubesat213491634/model.obj",
+    "source": "cubesat213491634.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.2396,
+      0.467,
+      0.11
+    ],
+    "diameter_m": 0.5362538870982662,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat925639238": {
+    "cad": "models/sim/cubesat925639238/model.obj",
+    "source": "cubesat925639238.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.3914,
+      0.3914,
+      0.1884
+    ],
+    "diameter_m": 0.5847264190645057,
+    "n_vertices": 632,
+    "n_faces": 316
+  },
+  "cubesat813562034": {
+    "cad": "models/sim/cubesat813562034/model.obj",
+    "source": "cubesat813562034.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.2348,
+      0.4454,
+      0.136
+    ],
+    "diameter_m": 0.521517246721525,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1933768940": {
+    "cad": "models/sim/cubesat1933768940/model.obj",
+    "source": "cubesat1933768940.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      1.3011,
+      0.5511,
+      0.3352
+    ],
+    "diameter_m": 1.4522675420104243,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat1585488380": {
+    "cad": "models/sim/cubesat1585488380/model.obj",
+    "source": "cubesat1585488380.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.8013,
+      0.3652,
+      0.2952
+    ],
+    "diameter_m": 0.9287641641950879,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat1352229998": {
+    "cad": "models/sim/cubesat1352229998/model.obj",
+    "source": "cubesat1352229998.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.4486,
+      1.0795,
+      0.2678
+    ],
+    "diameter_m": 1.1993284463932306,
+    "n_vertices": 552,
+    "n_faces": 276
+  },
+  "cubesat1612543346": {
+    "cad": "models/sim/cubesat1612543346/model.obj",
+    "source": "cubesat1612543346.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.349,
+      0.7202,
+      0.2123
+    ],
+    "diameter_m": 0.8279599845095172,
+    "n_vertices": 424,
+    "n_faces": 212
+  },
+  "cubesat230502175": {
+    "cad": "models/sim/cubesat230502175/model.obj",
+    "source": "cubesat230502175.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.8963,
+      0.8963,
+      0.3104
+    ],
+    "diameter_m": 1.3050546236878362,
+    "n_vertices": 504,
+    "n_faces": 252
+  },
+  "cubesat1005840674": {
+    "cad": "models/sim/cubesat1005840674/model.obj",
+    "source": "cubesat1005840674.usdz",
+    "kind": "cubesat",
+    "extent_m": [
+      0.1913,
+      0.3056,
+      0.1176
+    ],
+    "diameter_m": 0.37918770951601266,
+    "n_vertices": 424,
+    "n_faces": 212
+  }
+}

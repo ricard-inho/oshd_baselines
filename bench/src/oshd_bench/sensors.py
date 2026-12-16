@@ -53,19 +53,23 @@ def backproject(depth_m: np.ndarray, intr: CameraIntrinsics) -> tuple[np.ndarray
 
 
 def depth_in_camera(traj: Trajectory, camera: str, t_ns: int, depth_sensor: str = "realsense_depth",
-                    max_dt_ns: int = 40_000_000) -> np.ndarray | None:
+                    max_dt_ns: int = 40_000_000, disparity_bias: float = 0.0) -> np.ndarray | None:
     """Depth (metres, 0 = invalid) registered into ``camera`` at the nearest depth frame.
 
     Needs ``T_body_cam`` for both ``camera`` and ``depth_sensor``. Returns None when no depth
     frame lies within ``max_dt_ns`` of ``t_ns``. Depth distortion is ignored (the D455 depth
-    stream is rectified).
+    stream is rectified). ``disparity_bias`` b (1/m) corrects a stereo camera that measures depth
+    z at ``1 / (1 / z - b)`` (oshd-isolate's ``corrections.json``): z = z_meas / (1 + b z_meas).
     """
     calib = traj.calibration
     j, ok = nearest_indices(traj.timestamps(depth_sensor), int(t_ns), max_dt_ns)
     if not ok:
         return None
     d_intr = calib.intrinsics(depth_sensor)
-    pts, _ = backproject(traj.depth(j, depth_sensor), d_intr)
+    d = traj.depth(j, depth_sensor)
+    if disparity_bias:
+        d = np.where(d > 0, d / (1.0 + disparity_bias * d), d)
+    pts, _ = backproject(d, d_intr)
     c_intr = calib.intrinsics(camera)
     pts_c = transform_points(calib.T_cam_cam(camera, depth_sensor), pts)
     uv, ok = c_intr.project(pts_c)
