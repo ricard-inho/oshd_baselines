@@ -29,11 +29,16 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--pred", required=True)
+    ap.add_argument("--exclude", nargs="*", default=[], help="trajectories to leave out (e.g. a diverged track)")
+    ap.add_argument("--name", help="output stem (default: the predictions' setting, + _excl with --exclude)")
     a = ap.parse_args(argv)
     pred_p = Path(a.pred)
     stem = pred_p.stem.removeprefix("predictions_")
     pred = pd.read_parquet(pred_p)
     per = pd.read_parquet(pred_p.parent / f"per_sample_{stem}.parquet")
+    if a.exclude:
+        pred, per = pred[~pred["trajectory"].isin(a.exclude)], per[~per["trajectory"].isin(a.exclude)]
+    out_stem = a.name or (f"{stem}_excl" if a.exclude else stem)
 
     pred = pred.sort_values(["trajectory", "t_ns"])
     reg_t = pred["t_ns"].where(np.isfinite(pred["score"].astype(float)))
@@ -51,9 +56,10 @@ def main(argv=None) -> int:
                      "speed_sym_mean": g["speed_sym"].mean(),
                      "within_5cm_5deg_sym": float(((g["e_t"] < 0.05) & (g["e_q_sym"] < 5)).mean())})
     t = pd.DataFrame(rows)
-    t.to_csv(pred_p.parent / f"DRIFT_{stem}.csv", index=False)
+    t.to_csv(pred_p.parent / f"DRIFT_{out_stem}.csv", index=False)
     n_reg = int(np.isfinite(pred["score"].astype(float)).sum())
     lines = [f"# Drift of {stem}: error vs time since registration", "",
+             *([f"Excluded trajectories: {', '.join(a.exclude)}.", ""] if a.exclude else []),
              f"{len(tracked)} tracked samples in {n_reg} tracks (one registration each); "
              f"{len(df) - len(tracked)} GT samples before a track started (no prediction).", "",
              "| t since registration (s) | samples | e_t mean (cm) | e_t med (cm) | e_q sym mean (°) | "
@@ -62,7 +68,7 @@ def main(argv=None) -> int:
         lines.append(f"| {r.t_since_reg_s} | {r.samples} | {r.e_t_cm_mean:.2f} | {r.e_t_cm_median:.2f} | "
                      f"{r.e_q_sym_deg_mean:.2f} | {r.e_q_sym_deg_median:.2f} | {r.speed_sym_mean:.3f} | "
                      f"{r.within_5cm_5deg_sym:.3f} |")
-    (pred_p.parent / f"DRIFT_{stem}.md").write_text("\n".join(lines) + "\n")
+    (pred_p.parent / f"DRIFT_{out_stem}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0
 
