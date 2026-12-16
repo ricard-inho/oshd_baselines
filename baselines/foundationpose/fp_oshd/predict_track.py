@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .predict_sim import FP_DIR, HERE, REPO, SENSOR, bbox_corners, decimate, untextured_to_vertex_colors
+from .predict_sim import FP_DIR, HERE, REPO, SENSOR, bbox_corners, decimate, register, untextured_to_vertex_colors
 
 
 def parse_args(argv=None):
@@ -162,8 +162,10 @@ def main(argv=None) -> int:
                     if not fully_in_view(mask, a.init_min_px) or int(((depth >= 0.001) & mask).sum()) < 4:
                         continue  # no prediction; register on a later frame
                     t0 = time.perf_counter()
-                    T = est.register(K=K, rgb=rgb, depth=depth, ob_mask=mask, iteration=a.refine_iters)
-                    score = float(est.scores[0])
+                    out = register(est, K=K, rgb=rgb, depth=depth, ob_mask=mask, iteration=a.refine_iters)
+                    if out is None:
+                        continue  # depth eroded away inside the mask: register on a later frame
+                    T, score = out
                     tracking = True
                     n_reg += 1
                 else:

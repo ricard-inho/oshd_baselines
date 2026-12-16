@@ -1,0 +1,97 @@
+{
+ "run_dir": "../../results/sim/twin_test_v3",
+ "detections": "detections_SIM_TWIN_REAL.parquet",
+ "groups": {
+  "all": {
+   "samples": 3038,
+   "positives": 3038,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9520346430787279,
+   "mask_iou_median_det": 0.9556682029202115,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 0.9996707277274774,
+   "AP_box75": 1.0,
+   "AP_mask75": 0.9993416721527322,
+   "AP_mask50_95": 0.9408622941374254
+  },
+  "object=real_antena": {
+   "samples": 1511,
+   "positives": 1511,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9507347379308556,
+   "mask_iou_median_det": 0.9550356980100259,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 0.9993381866313701,
+   "AP_box75": 1.0,
+   "AP_mask75": 0.9993381866313701,
+   "AP_mask50_95": 0.9393888810311821
+  },
+  "object=real_antena_1_solar": {
+   "samples": 1527,
+   "positives": 1527,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9533209277404405,
+   "mask_iou_median_det": 0.9561323341253885,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 1.0,
+   "AP_box75": 1.0,
+   "AP_mask75": 0.9993451211525868,
+   "AP_mask50_95": 0.9444109564978854
+  },
+  "range_bin=[0.0, 0.5)": {
+   "samples": 880,
+   "positives": 880,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9604637713643296,
+   "mask_iou_median_det": 0.9634390387079246,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 1.0,
+   "AP_box75": 1.0,
+   "AP_mask75": 1.0,
+   "AP_mask50_95": 0.9477420840892293
+  },
+  "range_bin=[0.5, 1.0)": {
+   "samples": 1047,
+   "positives": 1047,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9549647263001094,
+   "mask_iou_median_det": 0.9573849050145473,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 1.0,
+   "AP_box75": 1.0,
+   "AP_mask75": 1.0,
+   "AP_mask50_95": 0.9675966734789867
+  },
+  "range_bin=[1.0, 2.0)": {
+   "samples": 1053,
+   "positives": 1053,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9443416540716647,
+   "mask_iou_median_det": 0.9485887096774194,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 1.0,
+   "AP_box75": 1.0,
+   "AP_mask75": 1.0,
+   "AP_mask50_95": 0.9256442359764379
+  },
+  "range_bin=[2.0, 5.0)": {
+   "samples": 58,
+   "positives": 58,
+   "detected": 1.0,
+   "mask_iou_mean": 0.9109189086015151,
+   "mask_iou_median_det": 0.9294927013778367,
+   "recall_box50": 1.0,
+   "AP_box50": 1.0,
+   "AP_mask50": 0.982461355529132,
+   "AP_box75": 1.0,
+   "AP_mask75": 0.9655172413793105,
+   "AP_mask50_95": 0.8717091122574571
+  }
+ }
+}

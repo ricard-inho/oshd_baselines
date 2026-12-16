@@ -181,7 +181,10 @@ def main(argv=None) -> int:
             continue  # upstream would return an identity-rotation guess; count it as no prediction
         n_valid += 1
         est = estimators[s.object]
+        est.scores = None
         T_fp = est.register(K=K, rgb=rgb_u, depth=depth_u, ob_mask=mask_u, iteration=a.refine_iters)
+        if est.scores is None:
+            continue  # depth eroded away inside the mask: upstream only guessed a translation
         score = float(est.scores[0])
         t_fp = (time.perf_counter() - t0) * 1000
         if "foundationpose" in writers:

@@ -73,7 +73,8 @@ def decimate(mesh, max_faces: int):
 
     if max_faces <= 0 or len(mesh.faces) <= max_faces:
         return mesh
-    vc = np.asarray(mesh.visual.to_color().vertex_colors, float)[:, :3] / 255.0
+    vis = mesh.visual if mesh.visual.kind != "texture" else mesh.visual.to_color()
+    vc = np.asarray(vis.vertex_colors, float)[:, :3] / 255.0
     m = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(np.asarray(mesh.vertices, float)),
                                   o3d.utility.Vector3iVector(np.asarray(mesh.faces)))
     m.vertex_colors = o3d.utility.Vector3dVector(vc)
@@ -81,6 +82,14 @@ def decimate(mesh, max_faces: int):
     cols = (np.asarray(m.vertex_colors) * 255).clip(0, 255).astype(np.uint8)
     return trimesh.Trimesh(np.asarray(m.vertices), np.asarray(m.triangles),
                            vertex_colors=np.column_stack([cols, np.full(len(cols), 255, np.uint8)]), process=False)
+
+
+def register(est, **kw):
+    """``est.register()``, or None when upstream bails out after eroding the depth (< 4 valid pixels
+    left): it then returns a translation-only guess and sets no score, counted here as no prediction."""
+    est.scores = None
+    T = est.register(**kw)
+    return None if est.scores is None else (T, float(est.scores[0]))
 
 
 def untextured_to_vertex_colors(mesh):
@@ -188,9 +197,12 @@ def main(argv=None) -> int:
             n_skip += 1  # upstream would only guess a translation: no prediction
             continue
         t0 = time.perf_counter()
-        T = est.register(K=K, rgb=rgb, depth=depth, ob_mask=mask, iteration=a.refine_iters)
+        out = register(est, K=K, rgb=rgb, depth=depth, ob_mask=mask, iteration=a.refine_iters)
         ms = (time.perf_counter() - t0) * 1000
-        score = float(est.scores[0])
+        if out is None:
+            n_skip += 1
+            continue
+        T, score = out
         writer.add(s.trajectory, SENSOR, s.t_ns, s.object, T, score, ms)
         n_done += 1
         if n_done % 25 == 0 or n_done <= 3:

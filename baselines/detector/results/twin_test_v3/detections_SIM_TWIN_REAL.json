@@ -1,0 +1,70 @@
+{
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "detector": "maskrcnn",
+  "setting": "SIM_TWIN_REAL",
+  "checkpoint": "weights/lists/SIM_TWIN_REAL.pt",
+  "train": {
+    "classes": [
+      "target"
+    ],
+    "lists": [
+      {
+        "list": "sim_zerog_docking_train_v3",
+        "stride": 2,
+        "samples": 18655,
+        "trajectories": 999
+      },
+      {
+        "list": "twin_train_v3",
+        "stride": 2,
+        "samples": 12166,
+        "trajectories": 160
+      },
+      {
+        "list": "real_realsense_color_train_v3",
+        "stride": 5,
+        "samples": 9877,
+        "trajectories": 63
+      }
+    ],
+    "iters": 8000,
+    "batch_size": 4,
+    "lr": 0.02,
+    "min_size": 480,
+    "max_size": 640,
+    "total_iters": 8000,
+    "init": "torchvision COCO (MaskRCNN_ResNet50_FPN_V2 COCO_V1)",
+    "sampling": "sources with equal probability",
+    "wall_s": 5302,
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "run_dir": "../../results/sim/twin_test_v3",
+  "prepare": {
+    "benchmark": "v3",
+    "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+    "domain": "twin",
+    "task": null,
+    "split": "test",
+    "sensor": "rgb",
+    "stride": 10,
+    "min_mask_px": 100,
+    "n_trajectories": 40,
+    "n_samples": 3038,
+    "objects": {
+      "real_antena_1_solar": 1527,
+      "real_antena": 1511
+    }
+  },
+  "stride": 1,
+  "limit": null,
+  "top_k": 1,
+  "min_score": 0.05,
+  "runtime": "network + mask paste (decode excluded)",
+  "n_samples": 3038,
+  "n_detected": 3038,
+  "n_no_detection": 0
+}
