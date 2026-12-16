@@ -1,0 +1,85 @@
+{
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "method": "SPNv2",
+  "upstream": "https://github.com/tpark94/spnv2",
+  "commit": "debee80c43f226a22dce857b0a136de62e9e939d",
+  "setting": "TWIN_EVENTS_RAND",
+  "experiment": "twin_events_rand",
+  "checkpoints": {
+    "antena": {
+      "checkpoint": "/home/ricard/osh_dataset/oshd_baselines/work/spnv2/OSHDataset--oshd/runs/twin_events_rand/antena/model.pth.tar",
+      "epoch": 20,
+      "iterations": 60040,
+      "n_train": 12009,
+      "train_list": "results/sim/twin_train_v3",
+      "symmetries": [],
+      "n_keypoints": 32
+    },
+    "antena_1_solar": {
+      "checkpoint": "/home/ricard/osh_dataset/oshd_baselines/work/spnv2/OSHDataset--oshd/runs/twin_events_rand/antena_1_solar/model.pth.tar",
+      "epoch": 20,
+      "iterations": 59880,
+      "n_train": 11976,
+      "train_list": "results/sim/twin_train_v3",
+      "symmetries": [],
+      "n_keypoints": 32
+    }
+  },
+  "pose_source": "fused",
+  "input": "real events: time surface of [t - 50 ms, t), undistorted + resampled to a 640x384 pinhole virtual camera",
+  "vcam": {
+    "sensor": "evk4_half",
+    "width": 640,
+    "height": 384,
+    "K": [
+      [
+        847.4,
+        0.0,
+        319.5
+      ],
+      [
+        0.0,
+        847.4,
+        191.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "scale": "translation x the sample's scale (trained on t / scale)",
+  "runtime": "warp + network + post-processing + PnP on a decoded frame (JPEG decode excluded)",
+  "prepare": {
+    "benchmark": "v3",
+    "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+    "domain": "real",
+    "task": null,
+    "split": "test",
+    "sensor": "events",
+    "stride": 1,
+    "events_rate_hz": 20.0,
+    "events_window_ms": 50.0,
+    "events_note": "index = reference time at events_rate_hz; a sample uses the events in [t_ns - events_window_ms, t_ns)",
+    "n_trajectories": 16,
+    "n_samples": 9834,
+    "objects": {
+      "antena_1_solar": 7152,
+      "antena": 2682
+    }
+  },
+  "stride": 1,
+  "limit": null,
+  "adapt": null,
+  "n_samples": 9834,
+  "n_attempted": 9834,
+  "n_predicted": 9834,
+  "n_no_pose": 0,
+  "heatmap_pose_rate": 0.4721374822045963,
+  "wall_s": 1034
+}

@@ -66,8 +66,9 @@ def make_dataset_class():
     return OshdSPEEDPlusDataset
 
 
-def get_train_loader(cfg):
-    """upstream dataset.build.get_dataloader(split='train'), with our dataset subclass."""
+def get_train_loader(cfg, randomize: str | None = None):
+    """upstream dataset.build.get_dataloader(split='train'), with our dataset subclass;
+    ``randomize``: the appearance randomisation of ``randomize.py`` in front of upstream's augmentations."""
     import torch
     from dataset.build import _seed_worker
     from dataset.target_generators import HeatmapGenerator
@@ -76,7 +77,10 @@ def get_train_loader(cfg):
     gens = [HeatmapGenerator([int(s / cfg.DATASET.OUTPUT_SIZE[0]) for s in cfg.DATASET.INPUT_SIZE],
                              cfg.DATASET.NUM_KEYPOINTS, cfg.DATASET.SIGMA) if h == "heatmap" else None
             for h in cfg.MODEL.HEAD.LOSS_HEADS]
-    ds = make_dataset_class()(cfg, "train", build_transforms(cfg, is_train=True, load_labels=True), gens)
+    from .randomize import wrap
+
+    ds = make_dataset_class()(cfg, "train", wrap(build_transforms(cfg, is_train=True, load_labels=True), randomize),
+                              gens)
     return torch.utils.data.DataLoader(ds, batch_size=cfg.TRAIN.IMAGES_PER_GPU, shuffle=True,
                                        num_workers=min(cfg.TRAIN.IMAGES_PER_GPU, cfg.TRAIN.WORKERS),
                                        pin_memory=True, drop_last=True, worker_init_fn=_seed_worker,

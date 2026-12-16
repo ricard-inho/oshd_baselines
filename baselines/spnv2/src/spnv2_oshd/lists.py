@@ -98,7 +98,9 @@ def setting_of(exp: str) -> str:
 
 
 def data_dir(exp: str, target: str) -> Path:
-    """``speedplus_<exp>_<target>/`` (upstream's DATANAME must contain 'speedplus')."""
+    """``speedplus_<exp>_<target>/`` (upstream's DATANAME must contain 'speedplus'); an experiment
+    with ``data_from`` trains on another experiment's converted folder (same list and camera)."""
+    exp = load_experiments()["experiments"][exp].get("data_from", exp)
     return work_dir() / "data" / f"speedplus_{exp}_{target}"
 
 
@@ -380,7 +382,7 @@ def train(exp_name: str, target: str, epochs: int | None = None, max_iters: int 
          "DATASET.NUM_KEYPOINTS", e["num_keypoints"]]
     if batch:
         o += ["TRAIN.IMAGES_PER_GPU", batch]
-    cfg = build_cfg(f"{exp_name}_{target}", vcam, root.parent, opts=o + list(opts or []))
+    cfg = build_cfg(root.name.removeprefix("speedplus_"), vcam, root.parent, opts=o + list(opts or []))
     (out / "config.yaml").write_text(cfg.dump())
 
     from engine.trainer import do_train
@@ -391,7 +393,7 @@ def train(exp_name: str, target: str, epochs: int | None = None, max_iters: int 
     set_seeds_cudnn(cfg, seed=cfg.SEED)
     clamp_sun_flare()
     model = build_spnv2(cfg).to(torch.device("cuda"))  # ImageNet EfficientNet-B3 backbone
-    loader = get_train_loader(cfg)
+    loader = get_train_loader(cfg, e.get("randomize"))
     optimizer = get_optimizer(cfg, model)
     scaler = get_scaler(cfg)
     n_per_epoch = len(loader)
@@ -428,7 +430,7 @@ def train(exp_name: str, target: str, epochs: int | None = None, max_iters: int 
                  f"({n / max(time.time() - te, 1e-9):.2f} it/s)")
         torch.save({
             "state_dict": model.state_dict(), "cfg": cfg.dump(), "vcam": vcam.to_dict(), "gray": bool(e.get("gray", True)),
-            "input": e.get("input", "frames"),
+            "input": e.get("input", "frames"), "randomize": e.get("randomize"),
             "R_ref": canon["R_ref"], "center": canon["center"], "keypoints_net": canon["keypoints_net"],
             "symmetries": canon["symmetries"], "cad": canon["cad"], "cad_corners": canon["cad_corners"],
             "objects": canon["objects"], "experiment": exp_name, "target": target, "train_list": str(e["train_list"]),

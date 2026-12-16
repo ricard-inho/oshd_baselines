@@ -78,3 +78,35 @@ experiments:
     vcam: evk4_half
     targets: [antena, antena_1_solar]
     stride: 1
+  # Twin -> real with appearance randomisation (src/spnv2_oshd/randomize.py), same data as twin / twin_events
+  twin_rand:
+    train_list: results/sim/twin_train_v3
+    data_from: twin
+    randomize: rgb
+    vcam: sim_rgb_x2
+    targets: [antena, antena_1_solar]
+    stride: 1
+  twin_events_rand:
+    train_list: results/sim/twin_train_v3
+    data_from: twin_events
+    input: events
+    gray: false
+    randomize: events
+    vcam: evk4_half
+    targets: [antena, antena_1_solar]
+    stride: 1
+  # Lab twin re-rendered with the mockup appearance calibrated against the real RealSense frames
+  # (osh_dataset_pipeline sim/twin_light: per-material albedo, exposure centred at EV +1); same
+  # benchmark_v3 scenarios, seeds and trajectory names. Read through OSH_DATASET_ROOT=<overlay>.
+  twin_cal:
+    train_list: results/sim/twincal_train_v3
+    vcam: sim_rgb_x2
+    targets: [antena, antena_1_solar]
+    stride: 1
+  twin_cal_events:
+    train_list: results/sim/twincal_train_v3
+    input: events
+    gray: false
+    vcam: evk4_half
+    targets: [antena, antena_1_solar]
+    stride: 1
