@@ -46,6 +46,8 @@ def parse_args(argv=None):
     ap.add_argument("--detections", default=None,
                     help="detections parquet (baselines/detector `detector.lists predict`): its top-1 mask "
                          "replaces the oracle semantic mask; samples without a detection get no prediction")
+    ap.add_argument("--max-faces", type=int, default=0,
+                    help="decimate FoundationPose's model above this many faces (0: never); scoring uses the full CAD")
     ap.add_argument("--refine-iters", type=int, default=5, help="refiner iterations in register() (upstream: 5)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N samples (smoke tests)")
     ap.add_argument("--stride", type=int, default=1, help="every N-th sample")
@@ -60,6 +62,25 @@ def bbox_corners(vertices: np.ndarray) -> np.ndarray:
     """8 box corners, corner k = (x[k&1], y[k>>1&1], z[k>>2&1]) (the order draw_overlay expects)."""
     lo, hi = vertices.min(0), vertices.max(0)
     return np.array([[(lo, hi)[k & 1][0], (lo, hi)[k >> 1 & 1][1], (lo, hi)[k >> 2 & 1][2]] for k in range(8)])
+
+
+def decimate(mesh, max_faces: int):
+    """Quadric decimation (Open3D) to ``max_faces``, the colours carried as vertex colours: FoundationPose
+    renders every pose hypothesis of register() at once, and a 250k-face model (the ISS) does not fit in
+    24 GB. Only FoundationPose's model is decimated; sim-eval scores against the full CAD."""
+    import open3d as o3d
+    import trimesh
+
+    if max_faces <= 0 or len(mesh.faces) <= max_faces:
+        return mesh
+    vc = np.asarray(mesh.visual.to_color().vertex_colors, float)[:, :3] / 255.0
+    m = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(np.asarray(mesh.vertices, float)),
+                                  o3d.utility.Vector3iVector(np.asarray(mesh.faces)))
+    m.vertex_colors = o3d.utility.Vector3dVector(vc)
+    m = m.simplify_quadric_decimation(max_faces)
+    cols = (np.asarray(m.vertex_colors) * 255).clip(0, 255).astype(np.uint8)
+    return trimesh.Trimesh(np.asarray(m.vertices), np.asarray(m.triangles),
+                           vertex_colors=np.column_stack([cols, np.full(len(cols), 255, np.uint8)]), process=False)
 
 
 def untextured_to_vertex_colors(mesh):
@@ -109,7 +130,7 @@ def main(argv=None) -> int:
             "mode": "per-frame register() (no tracking)", "refine_iters": a.refine_iters,
             "mask": (f"detected (top-1 of {a.detections})" if a.detections else
                      "simulator semantic mask of class 'target' (oracle)"), "input": "sim rgb + depth, pinhole K",
-            "runtime": "register() only", "prepare": prep, "setting": a.setting, "stride": a.stride,
+            "runtime": "register() only", "max_faces": a.max_faces, "prepare": prep, "setting": a.setting, "stride": a.stride,
             "limit": a.limit}
     writer = PoseWriter(out, meta)
     dets = None
@@ -132,7 +153,7 @@ def main(argv=None) -> int:
     set_seed(a.seed)
     scorer, refiner = ScorePredictor(), PoseRefinePredictor()
     glctx = dr.RasterizeCudaContext()
-    base = {k: untextured_to_vertex_colors(load_cad(objects, k, ds.root)) for k in objects}
+    base = {k: decimate(untextured_to_vertex_colors(load_cad(objects, k, ds.root)), a.max_faces) for k in objects}
     est, est_key, cad_pts, corners = None, None, None, None
     n_skip = n_done = 0
     t_start = time.time()

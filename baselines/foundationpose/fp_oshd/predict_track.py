@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .predict_sim import FP_DIR, HERE, REPO, SENSOR, bbox_corners, untextured_to_vertex_colors
+from .predict_sim import FP_DIR, HERE, REPO, SENSOR, bbox_corners, decimate, untextured_to_vertex_colors
 
 
 def parse_args(argv=None):
@@ -46,6 +46,8 @@ def parse_args(argv=None):
     ap.add_argument("--out-dir", default=None, help="default: results/<run dir name>/ in this folder")
     ap.add_argument("--setting", default="TRACK_ORACLE_INIT", help="name of the output")
     ap.add_argument("--refine-iters", type=int, default=5, help="refiner iterations of register() (upstream: 5)")
+    ap.add_argument("--max-faces", type=int, default=0,
+                    help="decimate FoundationPose's model above this many faces (0: never); scoring uses the full CAD")
     ap.add_argument("--track-iters", type=int, default=2, help="refiner iterations of track_one() (upstream: 2)")
     ap.add_argument("--init-min-px", type=int, default=2000,
                     help="register only once the target mask has this many pixels and doesn't touch the border")
@@ -127,7 +129,7 @@ def main(argv=None) -> int:
     set_seed(a.seed)
     scorer, refiner = ScorePredictor(), PoseRefinePredictor()
     glctx = dr.RasterizeCudaContext()
-    base = {k: untextured_to_vertex_colors(load_cad(objects, k, ds.root)) for k in objects}
+    base = {k: decimate(untextured_to_vertex_colors(load_cad(objects, k, ds.root)), a.max_faces) for k in objects}
     est, est_key, cad_pts, corners = None, None, None, None
     n_reg = n_track = n_frames = 0
     t_start = time.time()

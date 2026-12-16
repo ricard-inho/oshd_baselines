@@ -1,0 +1,39 @@
+{
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64"
+  },
+  "method": "LiDAR-to-CAD ICP",
+  "mode": "single scan, global hypotheses + point-to-plane ICP",
+  "hypotheses": 96,
+  "model_points": 20000,
+  "segmentation": "simulator labels of the returns on the target (oracle)",
+  "input": "sim lidar scan",
+  "runtime": "registration only",
+  "prepare": {
+    "benchmark": "v4",
+    "revision": "8721c61ed731a87835b0c1586d2aa5e88fcd4036",
+    "variant": "isolated",
+    "domain": "real",
+    "task": null,
+    "split": "test",
+    "sensor": "lidar",
+    "stride": 1,
+    "min_points": 20,
+    "n_trajectories": 16,
+    "n_samples": 5377,
+    "objects": {
+      "antena_1_solar": 3652,
+      "antena": 1725
+    },
+    "gt": "T_lidar_model from oshd_isolate corrections (lidar extrinsic + time offset, fitted target pose) at the median time of the scan's target returns; returns not deskewed",
+    "segmentation": "isolated variant: returns within lidar_tol_m (5 cm) of the posed target CAD (oracle)"
+  },
+  "setting": "ORACLE_SEG",
+  "stride": 1,
+  "limit": null,
+  "n_samples": 5377,
+  "n_predicted": 5377,
+  "wall_s": 4354,
+  "workers": 4
+}

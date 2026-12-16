@@ -57,6 +57,8 @@ def parse_args(argv=None):
     ap.add_argument("--min-score", type=float, default=0.0, help="ignore detections below this score")
     ap.add_argument("--limit", type=int, default=None, help="only the first N samples (smoke tests)")
     ap.add_argument("--stride", type=int, default=1, help="every N-th sample")
+    ap.add_argument("--resume", action="store_true", help="skip samples already in the output files")
+    ap.add_argument("--save-every", type=int, default=100, help="save the outputs every N predictions")
     ap.add_argument("--debug-dir", default=None, help="write overlays here")
     ap.add_argument("--debug-every", type=int, default=1, help="overlay every N-th processed sample")
     ap.add_argument("--seed", type=int, default=0)
@@ -135,6 +137,14 @@ def main(argv=None) -> int:
                                                    "points vs masked depth"} if m.endswith("icp") else {})})
                for m in methods}
 
+    done_keys: set = set()
+    if a.resume:
+        for w in writers.values():
+            if w.path.exists():
+                old = pd.read_parquet(w.path)
+                w.rows = old.to_dict("records")
+                done_keys |= set(zip(old.trajectory, old.t_ns.astype(int)))
+        print(f"resuming: {len(done_keys)} samples already done", flush=True)
     und_cache: dict = {}
     dbg = Path(a.debug_dir) if a.debug_dir else None
     if dbg:
@@ -143,6 +153,8 @@ def main(argv=None) -> int:
     t_start = time.time()
     for k, s in enumerate(samples.itertuples()):
         key = (s.trajectory, int(s.t_ns), s.object)
+        if (s.trajectory, int(s.t_ns)) in done_keys:
+            continue
         d = dets.get(key)
         if d is None or d.mask_rle is None:
             continue
@@ -186,6 +198,9 @@ def main(argv=None) -> int:
             info = (f" icp {'ok' if ii['accepted'] else 'REJECTED'} fit {ii['fitness']:.2f} "
                     f"rmse {ii['rmse'] * 1000:.1f}mm n {ii['n_target']} ({t_icp:.0f} ms)")
         done += 1
+        if done % a.save_every == 0:
+            for w in writers.values():
+                w.save()
         if done % 25 == 0 or done <= 3:
             print(f"[{k + 1}/{len(samples)}] {s.trajectory} t={s.t_ns} score {score:.2f} "
                   f"register {t_fp:.0f} ms{info}", flush=True)

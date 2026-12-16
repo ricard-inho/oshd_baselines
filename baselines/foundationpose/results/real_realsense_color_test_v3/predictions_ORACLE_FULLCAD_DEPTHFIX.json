@@ -1,0 +1,59 @@
+{
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "method": "FoundationPose",
+  "upstream": "https://github.com/NVlabs/FoundationPose",
+  "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
+  "weights": {
+    "refiner": "2023-10-28-18-33-37",
+    "scorer": "2024-01-11-20-02-45"
+  },
+  "mode": "per-frame register() (no tracking)",
+  "refine_iters": 5,
+  "cad": "full",
+  "detector": "oracle",
+  "detector_setting": "GT",
+  "detections": "/home/ricard/osh_dataset/oshd_baselines/work/fp_real_v3/detections/realsense_color/oracle/GT/real_test.parquet",
+  "detector_meta": {
+    "hardware": {
+      "host": "hera",
+      "cpu": "x86_64"
+    },
+    "detector": "oracle"
+  },
+  "input": "realsense_color RGB + realsense_depth registered into colour, undistorted (same K)",
+  "runtime": "detector + undistort + register (+ ICP); excludes decoding and depth registration",
+  "split": "test",
+  "domain": "real",
+  "sample_stride": 9,
+  "depth_bias": {
+    "source": "/home/ricard/.cache/oshd/OSHDataset--oshd/isolated/isolate/corrections.json",
+    "model": "z = z_meas / (1 + b z_meas)",
+    "b_per_m": {
+      "trajectory_023": 0.027975088003436257,
+      "trajectory_024": 0.028287077943888142,
+      "trajectory_025": 0.023132586359729913,
+      "trajectory_026": 0.022597482886012064,
+      "trajectory_027": 0.02624458454571646,
+      "trajectory_028": 0.022843559703249937,
+      "trajectory_046": 0.0271294357508138,
+      "trajectory_047": 0.023300733381214286,
+      "trajectory_052": 0.018361406787655993,
+      "trajectory_053": 0.025868130902601923,
+      "trajectory_057": 0.02381220646244246,
+      "trajectory_058": 0.024937856521488107,
+      "trajectory_059": 0.027694876341345806,
+      "trajectory_060": 0.02561450552678937,
+      "trajectory_061": 0.025162493144718807,
+      "trajectory_062": 0.02911417826246939
+    }
+  },
+  "row": "foundationpose",
+  "n_samples": 1622,
+  "n_with_detection": 1622,
+  "n_with_depth": 1311,
+  "n_with_depth_in_mask": 1311
+}
