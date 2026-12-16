@@ -1,0 +1,390 @@
+{
+  "predictions": "predictions_ORACLE_SEG.parquet",
+  "run_dir": "results/sim/sim_3d_approach_test_v3_lidar",
+  "prepare": {
+    "benchmark": "v3",
+    "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+    "domain": "sim_3d",
+    "task": "approach",
+    "split": "test",
+    "sensor": "lidar",
+    "stride": 5,
+    "min_mask_px": 100,
+    "min_points": 30,
+    "n_trajectories": 186,
+    "n_samples": 10790,
+    "objects": {
+      "satellite_mockup": 2133,
+      "gateway": 1763,
+      "iss": 1739,
+      "venus_express": 1426,
+      "nasa_near_shoemaker": 180,
+      "cubesat1879562783": 180,
+      "cubesat1197890062": 179,
+      "cubesat1945867838": 179,
+      "cubesat648569755": 177,
+      "cubesat1366036616": 177,
+      "cubesat1905232101": 176,
+      "cubesat1899266792": 176,
+      "cubesat147413585": 176,
+      "cubesat211928263": 174,
+      "cubesat1339011763": 173,
+      "cubesat225234081": 173,
+      "cubesat182675366": 172,
+      "nasa_firefly": 172,
+      "cubesat1388427278": 171,
+      "cubesat1272867114": 168,
+      "cubesat1451052134": 168,
+      "cubesat2083625080": 167,
+      "cubesat869209478": 164,
+      "cubesat1957604054": 155,
+      "nasa_asteroid_toutatis": 143,
+      "esa_bepi_mtm": 129
+    }
+  },
+  "subset": null,
+  "symmetries": {
+    "iss": [],
+    "gateway": [],
+    "cubesat211928263": [
+      "Rz180"
+    ],
+    "venus_express": [],
+    "cubesat1197890062": [
+      "Rz180"
+    ],
+    "satellite_mockup": [
+      "Rx180",
+      "Ry180",
+      "Rz180"
+    ],
+    "cubesat1388427278": [
+      "Rz180"
+    ],
+    "cubesat1339011763": [
+      "Rz180"
+    ],
+    "cubesat182675366": [
+      "Rz180"
+    ],
+    "cubesat1905232101": [
+      "Rz180"
+    ],
+    "cubesat1957604054": [
+      "Rz180"
+    ],
+    "cubesat225234081": [
+      "Rz180"
+    ],
+    "esa_bepi_mtm": [
+      "Rz180"
+    ],
+    "nasa_asteroid_toutatis": [],
+    "nasa_firefly": [
+      "Ry180"
+    ],
+    "nasa_near_shoemaker": [
+      "Rz180"
+    ],
+    "cubesat1899266792": [
+      "Rz180"
+    ],
+    "cubesat147413585": [
+      "Rz180"
+    ],
+    "cubesat648569755": [
+      "Rz180"
+    ],
+    "cubesat869209478": [
+      "Rz180"
+    ],
+    "cubesat1272867114": [
+      "Rz180"
+    ],
+    "cubesat2083625080": [
+      "Rz180"
+    ],
+    "cubesat1366036616": [
+      "Rz180"
+    ],
+    "cubesat1945867838": [
+      "Rz180"
+    ],
+    "cubesat1879562783": [
+      "Rz180"
+    ],
+    "cubesat1451052134": [
+      "Rz180"
+    ]
+  },
+  "prediction_meta": {
+    "method": "LiDAR-to-CAD ICP",
+    "mode": "single scan, global hypotheses + point-to-plane ICP",
+    "hypotheses": 96,
+    "model_points": 20000,
+    "segmentation": "simulator labels of the returns on the target (oracle)",
+    "input": "sim lidar scan",
+    "runtime": "registration only",
+    "prepare": {
+      "benchmark": "v3",
+      "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+      "domain": "sim_3d",
+      "task": "approach",
+      "split": "test",
+      "sensor": "lidar",
+      "stride": 5,
+      "min_mask_px": 100,
+      "min_points": 30,
+      "n_trajectories": 186,
+      "n_samples": 10790,
+      "objects": {
+        "satellite_mockup": 2133,
+        "gateway": 1763,
+        "iss": 1739,
+        "venus_express": 1426,
+        "nasa_near_shoemaker": 180,
+        "cubesat1879562783": 180,
+        "cubesat1197890062": 179,
+        "cubesat1945867838": 179,
+        "cubesat648569755": 177,
+        "cubesat1366036616": 177,
+        "cubesat1905232101": 176,
+        "cubesat1899266792": 176,
+        "cubesat147413585": 176,
+        "cubesat211928263": 174,
+        "cubesat1339011763": 173,
+        "cubesat225234081": 173,
+        "cubesat182675366": 172,
+        "nasa_firefly": 172,
+        "cubesat1388427278": 171,
+        "cubesat1272867114": 168,
+        "cubesat1451052134": 168,
+        "cubesat2083625080": 167,
+        "cubesat869209478": 164,
+        "cubesat1957604054": 155,
+        "nasa_asteroid_toutatis": 143,
+        "esa_bepi_mtm": 129
+      }
+    },
+    "setting": "ORACLE_SEG",
+    "stride": 1,
+    "limit": null,
+    "n_samples": 10790,
+    "n_predicted": 10790,
+    "wall_s": 7775,
+    "workers": 4
+  },
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64"
+  },
+  "groups": {
+    "all": {
+      "n_samples": 10790,
+      "n_trajectories": 186,
+      "coverage": 1.0,
+      "e_t_cm_mean": 216.99959063885183,
+      "e_t_cm_median": 0.6680889248352784,
+      "e_q_deg_mean": 63.50549412007091,
+      "e_q_deg_median": 0.28805742422558284,
+      "e_q_sym_deg_mean": 15.504826731855019,
+      "e_q_sym_deg_median": 0.14729677560254134,
+      "speed_mean": 1.1446253170361549,
+      "speed_sym_mean": 0.3066432307606445,
+      "speed_sym_median": 0.0,
+      "add_0.1d": 0.5907321594068582,
+      "adds_0.1d": 0.9897126969416126,
+      "add_sym_0.1d": 0.8331788693234476,
+      "within_5cm_5deg_sym": 0.7933271547729379,
+      "auc_add_0.1d": 0.575788021571154,
+      "auc_adds_0.1d": 0.9048909428427501,
+      "within_5cm_5deg": 0.5498609823911029,
+      "runtime_ms_median": 2998.4461972489953,
+      "rate_hz": 0.33350606754841117
+    },
+    "kind=cubesat": {
+      "n_samples": 3105,
+      "n_trajectories": 54,
+      "coverage": 1.0,
+      "e_t_cm_mean": 0.9856632101271794,
+      "e_t_cm_median": 0.09947086890922655,
+      "e_q_deg_mean": 88.12324834594139,
+      "e_q_deg_median": 89.96339358848793,
+      "e_q_sym_deg_mean": 7.843043995692842,
+      "e_q_sym_deg_median": 0.17109060222638459,
+      "speed_mean": 1.5415578178728324,
+      "speed_sym_mean": 0.1400146026755223,
+      "speed_sym_median": 0.003002893341154072,
+      "add_0.1d": 0.4676328502415459,
+      "adds_0.1d": 0.9974235104669887,
+      "add_sym_0.1d": 0.9104669887278583,
+      "within_5cm_5deg_sym": 0.8966183574879227,
+      "auc_add_0.1d": 0.4565038468420111,
+      "auc_adds_0.1d": 0.9529466664732367,
+      "within_5cm_5deg": 0.46022544283413847,
+      "runtime_ms_median": 2634.6857231110334,
+      "rate_hz": 0.3795519105858293
+    },
+    "kind=gateway": {
+      "n_samples": 1763,
+      "n_trajectories": 30,
+      "coverage": 1.0,
+      "e_t_cm_mean": 49.06595988384802,
+      "e_t_cm_median": 1.4337577239415866,
+      "e_q_deg_mean": 5.414353004325887,
+      "e_q_deg_median": 0.06835946693358926,
+      "e_q_sym_deg_mean": 5.414353004325887,
+      "e_q_sym_deg_median": 0.06835946693358926,
+      "speed_mean": 0.10616242244793193,
+      "speed_sym_mean": 0.10616242244793193,
+      "speed_sym_median": 0.0,
+      "add_0.1d": 0.9614293817356778,
+      "adds_0.1d": 0.9914917753828701,
+      "add_sym_0.1d": 0.9614293817356778,
+      "within_5cm_5deg_sym": 0.9336358479863869,
+      "auc_add_0.1d": 0.9451944854667488,
+      "auc_adds_0.1d": 0.9642410419494934,
+      "within_5cm_5deg": 0.9336358479863869,
+      "runtime_ms_median": 3357.71060641855,
+      "rate_hz": 0.2978219737247203
+    },
+    "kind=iss": {
+      "n_samples": 1739,
+      "n_trajectories": 30,
+      "coverage": 1.0,
+      "e_t_cm_mean": 1256.8685451332071,
+      "e_t_cm_median": 1357.8444841783441,
+      "e_q_deg_mean": 57.79913600510676,
+      "e_q_deg_median": 0.6120283920544934,
+      "e_q_sym_deg_mean": 57.79913600510676,
+      "e_q_sym_deg_median": 0.6120283920544934,
+      "speed_mean": 1.1528835653483411,
+      "speed_sym_mean": 1.1528835653483411,
+      "speed_sym_median": 0.19548895886288226,
+      "add_0.1d": 0.4686601495112133,
+      "adds_0.1d": 0.9764232317423807,
+      "add_sym_0.1d": 0.4686601495112133,
+      "within_5cm_5deg_sym": 0.3139735480161012,
+      "auc_add_0.1d": 0.4532108301516007,
+      "auc_adds_0.1d": 0.7707310530772291,
+      "within_5cm_5deg": 0.3139735480161012,
+      "runtime_ms_median": 4440.009279176593,
+      "rate_hz": 0.22522475452696614
+    },
+    "kind=satellite_mockup": {
+      "n_samples": 2133,
+      "n_trajectories": 36,
+      "coverage": 1.0,
+      "e_t_cm_mean": 14.393939037072807,
+      "e_t_cm_median": 0.429330251781817,
+      "e_q_deg_mean": 124.17178743631696,
+      "e_q_deg_median": 179.81542083482475,
+      "e_q_sym_deg_mean": 2.4199725216332664,
+      "e_q_sym_deg_median": 0.1600327336709358,
+      "speed_mean": 2.2063468683207286,
+      "speed_sym_mean": 0.08088137359759025,
+      "speed_sym_median": 0.00318776303823282,
+      "add_0.1d": 0.2630098452883263,
+      "adds_0.1d": 0.980309423347398,
+      "add_sym_0.1d": 0.8415377402719175,
+      "within_5cm_5deg_sym": 0.8387248007501172,
+      "auc_add_0.1d": 0.25993715234221565,
+      "auc_adds_0.1d": 0.857160254487962,
+      "within_5cm_5deg": 0.2630098452883263,
+      "runtime_ms_median": 2700.1266768202186,
+      "rate_hz": 0.37035299439270813
+    },
+    "kind=usd": {
+      "n_samples": 624,
+      "n_trajectories": 12,
+      "coverage": 1.0,
+      "e_t_cm_mean": 26.640417321443305,
+      "e_t_cm_median": 0.7251299517975665,
+      "e_q_deg_mean": 24.249625965950734,
+      "e_q_deg_median": 0.22323195381656036,
+      "e_q_sym_deg_mean": 9.889777571227452,
+      "e_q_sym_deg_median": 0.2070080059795706,
+      "speed_mean": 0.43304740190642876,
+      "speed_sym_mean": 0.18237892837973968,
+      "speed_sym_median": 0.003647121228895705,
+      "add_0.1d": 0.9310897435897436,
+      "adds_0.1d": 0.9967948717948718,
+      "add_sym_0.1d": 0.9423076923076923,
+      "within_5cm_5deg_sym": 0.8573717948717948,
+      "auc_add_0.1d": 0.8604718500551835,
+      "auc_adds_0.1d": 0.9553383511716845,
+      "within_5cm_5deg": 0.7868589743589743,
+      "runtime_ms_median": 2720.679341815412,
+      "rate_hz": 0.3675552589496768
+    },
+    "kind=venus_express": {
+      "n_samples": 1426,
+      "n_trajectories": 24,
+      "coverage": 1.0,
+      "e_t_cm_mean": 13.212846486141707,
+      "e_t_cm_median": 0.7117330049427564,
+      "e_q_deg_mean": 15.114449072575388,
+      "e_q_deg_median": 0.2104914626767495,
+      "e_q_sym_deg_mean": 15.114449072575388,
+      "e_q_sym_deg_median": 0.2104914626767495,
+      "speed_mean": 0.2774066104423359,
+      "speed_sym_mean": 0.2774066104423359,
+      "speed_sym_median": 0.0036737690710480354,
+      "add_0.1d": 0.8906030855539971,
+      "adds_0.1d": 0.9978962131837307,
+      "add_sym_0.1d": 0.8906030855539971,
+      "within_5cm_5deg_sym": 0.8835904628330996,
+      "auc_add_0.1d": 0.8761685949624239,
+      "auc_adds_0.1d": 0.9398048118244471,
+      "within_5cm_5deg": 0.8835904628330996,
+      "runtime_ms_median": 3021.668456494808,
+      "rate_hz": 0.33094299205810906
+    },
+    "range_bin=[1.0, 2.0)": {
+      "n_samples": 872,
+      "n_trajectories": 29,
+      "coverage": 1.0,
+      "e_t_cm_mean": 0.7303018223758757,
+      "e_t_cm_median": 0.08414870652203861,
+      "e_q_deg_mean": 92.17596732002131,
+      "e_q_deg_median": 90.10713031144368,
+      "e_q_sym_deg_mean": 6.743910480257461,
+      "e_q_sym_deg_median": 0.14908435209215543,
+      "speed_mean": 1.6120950316935496,
+      "speed_sym_mean": 0.12053995102938027,
+      "speed_sym_median": 0.0,
+      "add_0.1d": 0.44495412844036697,
+      "adds_0.1d": 0.9988532110091743,
+      "add_sym_0.1d": 0.9151376146788991,
+      "within_5cm_5deg_sym": 0.9151376146788991,
+      "auc_add_0.1d": 0.4393797467191961,
+      "auc_adds_0.1d": 0.9475065661992268,
+      "within_5cm_5deg": 0.44495412844036697,
+      "runtime_ms_median": 2672.934948001057,
+      "rate_hz": 0.374120590083139
+    },
+    "range_bin=[2.0, inf)": {
+      "n_samples": 9918,
+      "n_trajectories": 185,
+      "coverage": 1.0,
+      "e_t_cm_mean": 236.0141923577434,
+      "e_t_cm_median": 0.793407222381251,
+      "e_q_deg_mean": 60.98475882763727,
+      "e_q_deg_median": 0.2674329847255564,
+      "e_q_sym_deg_mean": 16.27509482737761,
+      "e_q_sym_deg_median": 0.14693892352538107,
+      "speed_mean": 1.1035249347835587,
+      "speed_sym_mean": 0.3230056082486121,
+      "speed_sym_median": 0.0,
+      "add_0.1d": 0.6035491026416616,
+      "adds_0.1d": 0.9889090542448075,
+      "add_sym_0.1d": 0.8259729784230692,
+      "within_5cm_5deg_sym": 0.7826174631982254,
+      "auc_add_0.1d": 0.5877811669301889,
+      "auc_adds_0.1d": 0.9011441366754938,
+      "within_5cm_5deg": 0.5590844928412987,
+      "runtime_ms_median": 3050.3481635823846,
+      "rate_hz": 0.32783142984752983
+    }
+  }
+}
