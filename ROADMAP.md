@@ -46,6 +46,20 @@ Status legend: **done** · **running** · **ready** (code exists, only needs to 
 | 10 | Learned estimator → PPO teacher, one per modality (RGB, depth, events, LiDAR, fused) | Ricard | **done** (success: depth 67.0%, fused 56.0%, LiDAR 44.5%, RGB 25.8%, events 15.4%; 182 episodes each). Replaces end-to-end BC (dropped) | `oshd_policies/estimator.py` (`policy-estimator-train`), `policy-server --policy estimator` (static-target Kalman filter → goal terms → teacher); `results/policies/docking_test_v3/est_*` |
 | 11 | Modular: FoundationPose → PPO teacher, closed loop | Ricard | **done** (success 69.8%, pos 15.7 cm, att 1.56°, contact 5.04 cm/s, thrust 43.9 s; 182 episodes) | `baselines/foundationpose/fp_oshd/closed_loop.py`; `results/policies/docking_test_v3/fp_ppo` |
 
+## Final experiments and diagnostics (`experiments_prompt.md`)
+
+All done by Ricard (hera, Dec 2026); numbers, commands and runtimes in `REMOTE_RESULTS_SUMMARY.md`,
+per-task tables in `results/ral_final/T*.md`.
+
+| # | Experiment | Result |
+|---|---|---|
+| 12 | sim_3d orbital: FP single-frame (approach), FP tracking (orbit), LiDAR ICP (approach) | S 0.431 / 0.354 / 0.307; ISS dominates the means; Earth background hurts RGB-D (FP S 0.33 → 0.52), not LiDAR |
+| 13 | Mask R-CNN → FoundationPose | AP mask50 0.95 / 1.00 / 0.97 (docking / twin / real); FP with detected masks ≈ oracle (docking S 0.860 vs 0.853 on common frames, twin 0.480 vs 0.481, real 0.465 vs 0.444) |
+| 14 | SPNv2 on the v4 `isolated` real test | twin→real e_t 117 → 47 cm (RGB), 64–69 → 42–44 cm (events); real-trained models worse (21.7 → 38.6 cm). `TWIN` row missing (checkpoint on Aman's machine) |
+| 15 | FP with disparity-bias-corrected RealSense depth | e_t median 9.34 → 4.46 cm, 5cm/5° 0.09 → 0.32 (same frames); S 0.440 → 0.501 (rotation flips) |
+| 16 | LiDAR ICP on real scans (v4 isolated) | e_t 5.78 cm, e_q 5.8°, S 0.139; bounded by the LiDAR GT accuracy (ICP residual 0.32 cm vs 0.92 cm at GT) |
+| 17 | Late fusion of the four estimators (sequential KF), closed loop | success 48.9 % (< fused 56.0 %, < depth 67.0 %); `results/policies/docking_test_v3/est_late_fusion` |
+
 ## Order
 
 1. #1 (done), then publish oshd 1.0.0 to PyPI.
