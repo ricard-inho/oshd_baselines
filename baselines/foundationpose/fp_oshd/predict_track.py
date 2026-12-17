@@ -103,6 +103,9 @@ def main(argv=None) -> int:
     samples = samples[samples["trajectory"].isin(trajs)].reset_index(drop=True)
     samples["segment"] = segments(samples)
     ds = OshDataset(os.environ.get("OSH_DATASET_ROOT") or None)
+    import resource  # each opened trajectory keeps its stream files open; 1024 runs out after ~300 trajectories
+
+    resource.setrlimit(resource.RLIMIT_NOFILE, (resource.getrlimit(resource.RLIMIT_NOFILE)[1],) * 2)
     out_dir = Path(a.out_dir) if a.out_dir else HERE / "results" / run.name
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"predictions_{a.setting}.parquet"

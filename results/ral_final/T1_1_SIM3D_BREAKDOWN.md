@@ -7,6 +7,7 @@ benchmark_v3 sim_3d test split. Means over predicted samples; e_q / S / 5cm/5° 
 | method | all | black | earth | cubesat / black | cubesat / earth | gateway / black | gateway / earth | iss / black | iss / earth | satellite_mockup / black | satellite_mockup / earth | usd / black | usd / earth | venus_express / black | venus_express / earth |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | FoundationPose RGB-D single-frame, approach (ORACLE_MASK) | 0.431 | 0.334 | 0.518 | 0.209 | 0.632 | 0.212 | 0.413 | 1.471 | 1.211 | 0.074 | 0.216 | 0.205 | 0.371 | 0.093 | 0.473 |
+| FoundationPose RGB-D tracking, orbit (TRACK_ORACLE_INIT) | 0.354 | 0.175 | 0.544 | 0.301 | 0.834 | 0.047 | 0.331 | 3.183 | 1.263 | 0.046 | 0.570 | 0.339 | 0.404 | 0.044 | 0.510 |
 | LiDAR ICP, approach (ORACLE_SEG) | 0.307 | 0.326 | 0.290 | 0.151 | 0.129 | 0.091 | 0.121 | 1.293 | 1.006 | 0.081 | 0.080 | 0.073 | 0.224 | 0.173 | 0.339 |
 
 ## FoundationPose RGB-D single-frame, approach (ORACLE_MASK)
@@ -38,6 +39,36 @@ benchmark_v3 sim_3d test split. Means over predicted samples; e_q / S / 5cm/5° 
 | usd / earth | 428 | 9 | 0.811 | 59.98 | 9.95 | 19.9 | 1.9 | 0.371 | 0.778 | 0.201 |
 | venus_express / black | 532 | 9 | 0.998 | 11.51 | 5.24 | 4.7 | 1.8 | 0.093 | 0.989 | 0.451 |
 | venus_express / earth | 886 | 15 | 0.998 | 17.96 | 8.48 | 26.0 | 3.4 | 0.473 | 0.976 | 0.176 |
+
+## FoundationPose RGB-D tracking, orbit (TRACK_ORACLE_INIT)
+
+`baselines/foundationpose/results/sim_3d_orbit_test_v3/per_sample_TRACK_ORACLE_INIT.parquet`
+
+| group | samples | traj. | coverage | e_t mean (cm) | e_t med (cm) | e_q mean (°) | e_q med (°) | S | ADD-S<0.1d | 5cm/5° |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 313200 | 522 | 0.661 | 127.88 | 5.13 | 14.2 | 2.2 | 0.354 | 0.622 | 0.293 |
+| bg=black | 153000 | 255 | 0.698 | 69.42 | 3.69 | 7.9 | 1.7 | 0.175 | 0.686 | 0.383 |
+| bg=earth | 160200 | 267 | 0.625 | 190.25 | 8.15 | 20.9 | 3.2 | 0.544 | 0.562 | 0.207 |
+| kind=cubesat | 73800 | 123 | 0.582 | 35.98 | 1.76 | 24.4 | 2.6 | 0.565 | 0.541 | 0.358 |
+| kind=gateway | 37800 | 63 | 0.562 | 212.40 | 54.36 | 8.6 | 2.1 | 0.208 | 0.539 | 0.001 |
+| kind=iss | 37800 | 63 | 0.030 | 4968.79 | 3942.87 | 51.7 | 44.1 | 1.404 | 0.010 | 0.000 |
+| kind=satellite_mockup | 55800 | 93 | 0.807 | 56.58 | 2.57 | 6.2 | 1.9 | 0.256 | 0.773 | 0.577 |
+| kind=usd | 68400 | 114 | 0.844 | 192.25 | 8.60 | 15.1 | 2.1 | 0.373 | 0.778 | 0.305 |
+| kind=venus_express | 39600 | 66 | 0.981 | 29.81 | 6.79 | 12.8 | 2.5 | 0.255 | 0.958 | 0.305 |
+| range=[1.0, 2.0) | 18719 | 34 | 0.856 | 18.07 | 1.54 | 26.4 | 2.6 | 0.566 | 0.812 | 0.572 |
+| range=[2.0, inf) | 294481 | 498 | 0.648 | 137.10 | 5.67 | 13.1 | 2.2 | 0.336 | 0.610 | 0.275 |
+| cubesat / black | 34200 | 57 | 0.634 | 4.20 | 1.44 | 16.2 | 2.1 | 0.301 | 0.620 | 0.439 |
+| cubesat / earth | 39600 | 66 | 0.537 | 68.39 | 2.23 | 32.8 | 3.5 | 0.834 | 0.472 | 0.289 |
+| gateway / black | 16200 | 27 | 0.570 | 62.93 | 44.20 | 1.8 | 1.4 | 0.047 | 0.569 | 0.001 |
+| gateway / earth | 21600 | 36 | 0.556 | 327.20 | 63.96 | 13.8 | 3.3 | 0.331 | 0.517 | 0.000 |
+| iss / black | 19800 | 33 | 0.004 | 2220.43 | 2277.31 | 167.9 | 169.3 | 3.183 | 0.002 | 0.000 |
+| iss / earth | 18000 | 30 | 0.058 | 5187.50 | 4359.30 | 42.5 | 40.1 | 1.263 | 0.020 | 0.000 |
+| satellite_mockup / black | 30600 | 51 | 0.883 | 3.44 | 2.10 | 2.1 | 1.6 | 0.046 | 0.882 | 0.711 |
+| satellite_mockup / earth | 25200 | 42 | 0.714 | 136.32 | 3.46 | 12.2 | 2.6 | 0.570 | 0.641 | 0.415 |
+| usd / black | 30600 | 51 | 0.899 | 230.01 | 5.90 | 13.1 | 1.6 | 0.339 | 0.859 | 0.408 |
+| usd / earth | 37800 | 63 | 0.800 | 157.89 | 11.53 | 16.9 | 2.6 | 0.404 | 0.712 | 0.222 |
+| venus_express / black | 21600 | 36 | 0.985 | 6.36 | 5.33 | 2.1 | 1.7 | 0.044 | 0.985 | 0.429 |
+| venus_express / earth | 18000 | 30 | 0.976 | 58.22 | 9.63 | 25.6 | 4.4 | 0.510 | 0.927 | 0.155 |
 
 ## LiDAR ICP, approach (ORACLE_SEG)
 

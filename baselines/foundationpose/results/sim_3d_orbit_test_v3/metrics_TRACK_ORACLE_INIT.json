@@ -1,0 +1,609 @@
+{
+  "predictions": "predictions_TRACK_ORACLE_INIT.parquet",
+  "run_dir": "results/sim/sim_3d_orbit_test_v3",
+  "prepare": {
+    "benchmark": "v3",
+    "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+    "domain": "sim_3d",
+    "task": "orbit",
+    "split": "test",
+    "sensor": "rgb",
+    "stride": 1,
+    "min_mask_px": 100,
+    "n_trajectories": 522,
+    "n_samples": 313200,
+    "objects": {
+      "satellite_mockup": 55800,
+      "venus_express": 39600,
+      "gateway": 37800,
+      "iss": 37800,
+      "nasa_asteroid_1996_hw1": 5400,
+      "nasa_asteroid_golevka": 3600,
+      "nasa_eo_1": 3600,
+      "nasa_ibex": 3600,
+      "nasa_landsat_8": 3600,
+      "cubesat232586219": 1800,
+      "cubesat1748007836": 1800,
+      "cubesat1263471559": 1800,
+      "cubesat231736037": 1800,
+      "cubesat1678875166": 1800,
+      "cubesat1236406086": 1800,
+      "cubesat445170843": 1800,
+      "cubesat861888097": 1800,
+      "cubesat193826911": 1800,
+      "cubesat196563188": 1800,
+      "cubesat473700257": 1800,
+      "cubesat1505641080": 1800,
+      "cubesat837953225": 1800,
+      "cubesat195360604": 1800,
+      "cubesat707717709": 1800,
+      "cubesat1735248851": 1800,
+      "cubesat1646950506": 1800,
+      "cubesat378603591": 1800,
+      "cubesat471017744": 1800,
+      "esa_iso": 1800,
+      "esa_philae": 1800,
+      "esa_67p": 1800,
+      "nasa_acrimsat_a": 1800,
+      "esa_venus_express": 1800,
+      "esa_bepi_mtm": 1800,
+      "esa_cassini": 1800,
+      "esa_cheops": 1800,
+      "esa_bepi_mcs": 1800,
+      "esa_proba_3": 1800,
+      "nasa_asteroid_bennu": 1800,
+      "nasa_asteroid_itokawa": 1800,
+      "nasa_clementine": 1800,
+      "nasa_cloudsat_a": 1800,
+      "nasa_cubesat_1_ru_generic": 1800,
+      "nasa_cubesat_mirata": 1800,
+      "nasa_cygnss": 1800,
+      "nasa_firefly": 1800,
+      "nasa_icesat_b": 1800,
+      "nasa_icon": 1800,
+      "nasa_juno_a": 1800,
+      "nasa_llcd": 1800,
+      "nasa_maven_b": 1800,
+      "nasa_sac_c": 1800,
+      "nasa_tdrs_a": 1800,
+      "nasa_tdrs_b": 1800,
+      "nasa_themis": 1800,
+      "cubesat84661008": 1800,
+      "cubesat1590713670": 1800,
+      "cubesat1958464102": 1800,
+      "cubesat709978367": 1800,
+      "cubesat1000733288": 1800,
+      "cubesat589732451": 1800,
+      "cubesat182952622": 1800,
+      "cubesat2007677135": 1800,
+      "cubesat1457271242": 1800,
+      "cubesat1901947607": 1800,
+      "cubesat744059442": 1800,
+      "cubesat366565137": 1800,
+      "cubesat259331428": 1800,
+      "cubesat213491634": 1800,
+      "cubesat925639238": 1800,
+      "cubesat813562034": 1800,
+      "cubesat1933768940": 1800,
+      "cubesat1585488380": 1800,
+      "cubesat1352229998": 1800,
+      "cubesat1612543346": 1800,
+      "cubesat230502175": 1800,
+      "cubesat1005840674": 1800
+    }
+  },
+  "subset": null,
+  "symmetries": {
+    "satellite_mockup": [
+      "Rx180",
+      "Ry180",
+      "Rz180"
+    ],
+    "venus_express": [],
+    "cubesat232586219": [
+      "Rz180"
+    ],
+    "cubesat1748007836": [
+      "Rz180"
+    ],
+    "gateway": [],
+    "iss": [],
+    "cubesat1263471559": [
+      "Rz180"
+    ],
+    "cubesat231736037": [
+      "Rz180"
+    ],
+    "cubesat1678875166": [
+      "Rz180"
+    ],
+    "cubesat1236406086": [
+      "Rz180"
+    ],
+    "cubesat445170843": [
+      "Rz180"
+    ],
+    "cubesat861888097": [
+      "Rz180"
+    ],
+    "cubesat193826911": [
+      "Rz180"
+    ],
+    "cubesat196563188": [
+      "Rz180"
+    ],
+    "cubesat473700257": [
+      "Rz180"
+    ],
+    "cubesat1505641080": [
+      "Rz180"
+    ],
+    "cubesat837953225": [
+      "Rz180"
+    ],
+    "cubesat195360604": [
+      "Rz180"
+    ],
+    "cubesat707717709": [
+      "Rz180"
+    ],
+    "cubesat1735248851": [
+      "Rz180"
+    ],
+    "cubesat1646950506": [
+      "Rz180"
+    ],
+    "cubesat378603591": [
+      "Rz180"
+    ],
+    "cubesat471017744": [
+      "Rz180"
+    ],
+    "nasa_asteroid_1996_hw1": [],
+    "esa_iso": [],
+    "esa_philae": [],
+    "esa_67p": [],
+    "nasa_acrimsat_a": [
+      "Rz180"
+    ],
+    "esa_venus_express": [],
+    "esa_bepi_mtm": [
+      "Rz180"
+    ],
+    "esa_cassini": [],
+    "esa_cheops": [],
+    "esa_bepi_mcs": [],
+    "esa_proba_3": [],
+    "nasa_asteroid_bennu": [],
+    "nasa_asteroid_golevka": [],
+    "nasa_asteroid_itokawa": [],
+    "nasa_clementine": [],
+    "nasa_cloudsat_a": [],
+    "nasa_cubesat_1_ru_generic": [],
+    "nasa_cubesat_mirata": [],
+    "nasa_cygnss": [
+      "Ry180"
+    ],
+    "nasa_eo_1": [],
+    "nasa_firefly": [
+      "Ry180"
+    ],
+    "nasa_ibex": [],
+    "nasa_icesat_b": [],
+    "nasa_icon": [],
+    "nasa_juno_a": [],
+    "nasa_landsat_8": [],
+    "nasa_llcd": [
+      "Rz180"
+    ],
+    "nasa_maven_b": [],
+    "nasa_sac_c": [
+      "Rz180"
+    ],
+    "nasa_tdrs_a": [
+      "Rz180"
+    ],
+    "nasa_tdrs_b": [
+      "Rz180"
+    ],
+    "nasa_themis": [
+      "Rx180",
+      "Ry180",
+      "Rz180"
+    ],
+    "cubesat84661008": [
+      "Rz180"
+    ],
+    "cubesat1590713670": [
+      "Rz180"
+    ],
+    "cubesat1958464102": [
+      "Rz180"
+    ],
+    "cubesat709978367": [
+      "Rz180"
+    ],
+    "cubesat1000733288": [
+      "Rz180"
+    ],
+    "cubesat589732451": [
+      "Rz180"
+    ],
+    "cubesat182952622": [
+      "Rz180"
+    ],
+    "cubesat2007677135": [
+      "Rz180"
+    ],
+    "cubesat1457271242": [
+      "Rz180"
+    ],
+    "cubesat1901947607": [
+      "Rz180"
+    ],
+    "cubesat744059442": [
+      "Rz180"
+    ],
+    "cubesat366565137": [
+      "Rz180"
+    ],
+    "cubesat259331428": [
+      "Rz180"
+    ],
+    "cubesat213491634": [
+      "Rz180"
+    ],
+    "cubesat925639238": [
+      "Rz180"
+    ],
+    "cubesat813562034": [
+      "Rz180"
+    ],
+    "cubesat1933768940": [
+      "Rz180"
+    ],
+    "cubesat1585488380": [
+      "Rz180"
+    ],
+    "cubesat1352229998": [
+      "Rz180"
+    ],
+    "cubesat1612543346": [
+      "Rz180"
+    ],
+    "cubesat230502175": [
+      "Rz180"
+    ],
+    "cubesat1005840674": [
+      "Rz180"
+    ]
+  },
+  "prediction_meta": {
+    "method": "FoundationPose (tracking)",
+    "upstream": "https://github.com/NVlabs/FoundationPose",
+    "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
+    "weights": {
+      "refiner": "2023-10-28-18-33-37",
+      "scorer": "2024-01-11-20-02-45"
+    },
+    "mode": "register() on the first frame of each visible segment, then track_one()",
+    "refine_iters": 5,
+    "track_iters": 2,
+    "mask": "simulator semantic mask of class 'target' (oracle), on the registered frames only",
+    "init": "first frame of a segment with mask >= 2000 px, not touching the image border",
+    "input": "sim rgb + depth, pinhole K",
+    "runtime": "register() / track_one() only",
+    "prepare": {
+      "benchmark": "v3",
+      "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+      "domain": "sim_3d",
+      "task": "orbit",
+      "split": "test",
+      "sensor": "rgb",
+      "stride": 1,
+      "min_mask_px": 100,
+      "n_trajectories": 522,
+      "n_samples": 313200,
+      "objects": {
+        "satellite_mockup": 55800,
+        "venus_express": 39600,
+        "gateway": 37800,
+        "iss": 37800,
+        "nasa_asteroid_1996_hw1": 5400,
+        "nasa_asteroid_golevka": 3600,
+        "nasa_eo_1": 3600,
+        "nasa_ibex": 3600,
+        "nasa_landsat_8": 3600,
+        "cubesat232586219": 1800,
+        "cubesat1748007836": 1800,
+        "cubesat1263471559": 1800,
+        "cubesat231736037": 1800,
+        "cubesat1678875166": 1800,
+        "cubesat1236406086": 1800,
+        "cubesat445170843": 1800,
+        "cubesat861888097": 1800,
+        "cubesat193826911": 1800,
+        "cubesat196563188": 1800,
+        "cubesat473700257": 1800,
+        "cubesat1505641080": 1800,
+        "cubesat837953225": 1800,
+        "cubesat195360604": 1800,
+        "cubesat707717709": 1800,
+        "cubesat1735248851": 1800,
+        "cubesat1646950506": 1800,
+        "cubesat378603591": 1800,
+        "cubesat471017744": 1800,
+        "esa_iso": 1800,
+        "esa_philae": 1800,
+        "esa_67p": 1800,
+        "nasa_acrimsat_a": 1800,
+        "esa_venus_express": 1800,
+        "esa_bepi_mtm": 1800,
+        "esa_cassini": 1800,
+        "esa_cheops": 1800,
+        "esa_bepi_mcs": 1800,
+        "esa_proba_3": 1800,
+        "nasa_asteroid_bennu": 1800,
+        "nasa_asteroid_itokawa": 1800,
+        "nasa_clementine": 1800,
+        "nasa_cloudsat_a": 1800,
+        "nasa_cubesat_1_ru_generic": 1800,
+        "nasa_cubesat_mirata": 1800,
+        "nasa_cygnss": 1800,
+        "nasa_firefly": 1800,
+        "nasa_icesat_b": 1800,
+        "nasa_icon": 1800,
+        "nasa_juno_a": 1800,
+        "nasa_llcd": 1800,
+        "nasa_maven_b": 1800,
+        "nasa_sac_c": 1800,
+        "nasa_tdrs_a": 1800,
+        "nasa_tdrs_b": 1800,
+        "nasa_themis": 1800,
+        "cubesat84661008": 1800,
+        "cubesat1590713670": 1800,
+        "cubesat1958464102": 1800,
+        "cubesat709978367": 1800,
+        "cubesat1000733288": 1800,
+        "cubesat589732451": 1800,
+        "cubesat182952622": 1800,
+        "cubesat2007677135": 1800,
+        "cubesat1457271242": 1800,
+        "cubesat1901947607": 1800,
+        "cubesat744059442": 1800,
+        "cubesat366565137": 1800,
+        "cubesat259331428": 1800,
+        "cubesat213491634": 1800,
+        "cubesat925639238": 1800,
+        "cubesat813562034": 1800,
+        "cubesat1933768940": 1800,
+        "cubesat1585488380": 1800,
+        "cubesat1352229998": 1800,
+        "cubesat1612543346": 1800,
+        "cubesat230502175": 1800,
+        "cubesat1005840674": 1800
+      }
+    },
+    "setting": "TRACK_ORACLE_INIT",
+    "trajectories": null,
+    "n_samples": 313200,
+    "n_predicted": 206918,
+    "n_registered": 119,
+    "n_tracked": 68880,
+    "wall_s": 5152
+  },
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "groups": {
+    "all": {
+      "n_samples": 313200,
+      "n_trajectories": 522,
+      "coverage": 0.6606577266922095,
+      "e_t_cm_mean": 127.88347934732916,
+      "e_t_cm_median": 5.129680820168274,
+      "e_q_deg_mean": 45.31470667137587,
+      "e_q_deg_median": 3.026050584940119,
+      "e_q_sym_deg_mean": 14.170936272095132,
+      "e_q_sym_deg_median": 2.2121003519077016,
+      "speed_mean": 0.8972135873621706,
+      "speed_sym_mean": 0.35365134274953347,
+      "speed_sym_median": 0.049032761533216514,
+      "add_0.1d": 0.47183588761174966,
+      "adds_0.1d": 0.6224361430395913,
+      "add_sym_0.1d": 0.5829565772669221,
+      "within_5cm_5deg_sym": 0.2925383141762452,
+      "auc_add_0.1d": 0.4024017711836997,
+      "auc_adds_0.1d": 0.5443311079278512,
+      "within_5cm_5deg": 0.21064176245210728,
+      "runtime_ms_median": 31.422799918800592,
+      "rate_hz": 31.824025948804437
+    },
+    "kind=cubesat": {
+      "n_samples": 73800,
+      "n_trajectories": 123,
+      "coverage": 0.5816395663956639,
+      "e_t_cm_mean": 35.97629977694214,
+      "e_t_cm_median": 1.7632737234598437,
+      "e_q_deg_mean": 73.84013855927529,
+      "e_q_deg_median": 9.306091547571897,
+      "e_q_sym_deg_mean": 24.39388321805235,
+      "e_q_sym_deg_median": 2.606857581439785,
+      "speed_mean": 1.4279044744734806,
+      "speed_sym_mean": 0.5649032175784653,
+      "speed_sym_median": 0.05670543613011503,
+      "add_0.1d": 0.3056910569105691,
+      "adds_0.1d": 0.5407317073170732,
+      "add_sym_0.1d": 0.4573306233062331,
+      "within_5cm_5deg_sym": 0.35845528455284553,
+      "auc_add_0.1d": 0.2610255919876516,
+      "auc_adds_0.1d": 0.46670145755511605,
+      "within_5cm_5deg": 0.24338753387533876,
+      "runtime_ms_median": 30.19009716808796,
+      "rate_hz": 33.12344423511948
+    },
+    "kind=gateway": {
+      "n_samples": 37800,
+      "n_trajectories": 63,
+      "coverage": 0.562063492063492,
+      "e_t_cm_mean": 212.40368575187296,
+      "e_t_cm_median": 54.357704156965546,
+      "e_q_deg_mean": 8.598676610590182,
+      "e_q_deg_median": 2.0897475871181266,
+      "e_q_sym_deg_mean": 8.598676610590182,
+      "e_q_sym_deg_median": 2.0897475871181266,
+      "speed_mean": 0.2078563912998965,
+      "speed_sym_mean": 0.2078563912998965,
+      "speed_sym_median": 0.052376538718464975,
+      "add_0.1d": 0.5261375661375661,
+      "adds_0.1d": 0.5390211640211641,
+      "add_sym_0.1d": 0.5261375661375661,
+      "within_5cm_5deg_sym": 0.0005555555555555556,
+      "auc_add_0.1d": 0.43649421908681163,
+      "auc_adds_0.1d": 0.46985616568949906,
+      "within_5cm_5deg": 0.0005555555555555556,
+      "runtime_ms_median": 29.405817855149508,
+      "rate_hz": 34.00687594971556
+    },
+    "kind=iss": {
+      "n_samples": 37800,
+      "n_trajectories": 63,
+      "coverage": 0.029788359788359788,
+      "e_t_cm_mean": 4968.787204852211,
+      "e_t_cm_median": 3942.870362080057,
+      "e_q_deg_mean": 51.73764134530814,
+      "e_q_deg_median": 44.08146163068117,
+      "e_q_sym_deg_mean": 51.73764134530814,
+      "e_q_sym_deg_median": 44.08146163068117,
+      "speed_mean": 1.4043789593877132,
+      "speed_sym_mean": 1.4043789593877132,
+      "speed_sym_median": 1.2279635081347653,
+      "add_0.1d": 0.0070105820105820105,
+      "adds_0.1d": 0.010291005291005292,
+      "add_sym_0.1d": 0.0070105820105820105,
+      "within_5cm_5deg_sym": 0.0,
+      "auc_add_0.1d": 0.003969352950834433,
+      "auc_adds_0.1d": 0.006204762964022223,
+      "within_5cm_5deg": 0.0,
+      "runtime_ms_median": 34.76296365261078,
+      "rate_hz": 28.76624703213121
+    },
+    "kind=satellite_mockup": {
+      "n_samples": 55800,
+      "n_trajectories": 93,
+      "coverage": 0.806899641577061,
+      "e_t_cm_mean": 56.575183632638435,
+      "e_t_cm_median": 2.5680711092896953,
+      "e_q_deg_mean": 99.13556157551574,
+      "e_q_deg_median": 176.31461779127878,
+      "e_q_sym_deg_mean": 6.1548774788768075,
+      "e_q_sym_deg_median": 1.891064730519669,
+      "speed_mean": 1.8784544321209018,
+      "speed_sym_mean": 0.25563241127179526,
+      "speed_sym_median": 0.04266786877212862,
+      "add_0.1d": 0.3514516129032258,
+      "adds_0.1d": 0.7728136200716846,
+      "add_sym_0.1d": 0.7666666666666667,
+      "within_5cm_5deg_sym": 0.5772939068100359,
+      "auc_add_0.1d": 0.2984329221694813,
+      "auc_adds_0.1d": 0.679106355459402,
+      "within_5cm_5deg": 0.26983870967741935,
+      "runtime_ms_median": 33.1095727160573,
+      "rate_hz": 30.202745549628474
+    },
+    "kind=usd": {
+      "n_samples": 68400,
+      "n_trajectories": 114,
+      "coverage": 0.8444444444444444,
+      "e_t_cm_mean": 192.25135225399202,
+      "e_t_cm_median": 8.596544321805359,
+      "e_q_deg_mean": 17.430168487634784,
+      "e_q_deg_median": 2.1125698645224356,
+      "e_q_sym_deg_mean": 15.08822126628419,
+      "e_q_sym_deg_median": 2.0903145599285287,
+      "speed_mean": 0.4137002683814021,
+      "speed_sym_mean": 0.3728255784609018,
+      "speed_sym_median": 0.046541853896456147,
+      "add_0.1d": 0.7275146198830409,
+      "adds_0.1d": 0.7777485380116959,
+      "add_sym_0.1d": 0.7339912280701755,
+      "within_5cm_5deg_sym": 0.3050438596491228,
+      "auc_add_0.1d": 0.6176358083229428,
+      "auc_adds_0.1d": 0.6815004331817198,
+      "within_5cm_5deg": 0.30501461988304096,
+      "runtime_ms_median": 30.3235393948853,
+      "rate_hz": 32.97768070466968
+    },
+    "kind=venus_express": {
+      "n_samples": 39600,
+      "n_trajectories": 66,
+      "coverage": 0.9807070707070707,
+      "e_t_cm_mean": 29.812345820048563,
+      "e_t_cm_median": 6.787152035273766,
+      "e_q_deg_mean": 12.76010063250758,
+      "e_q_deg_median": 2.4789957966630833,
+      "e_q_sym_deg_mean": 12.76010063250758,
+      "e_q_sym_deg_median": 2.4789957966630833,
+      "speed_mean": 0.2545745081174661,
+      "speed_sym_mean": 0.2545745081174661,
+      "speed_sym_median": 0.05147649831402582,
+      "add_0.1d": 0.9013383838383838,
+      "adds_0.1d": 0.9584848484848485,
+      "add_sym_0.1d": 0.9013383838383838,
+      "within_5cm_5deg_sym": 0.3047979797979798,
+      "auc_add_0.1d": 0.7883882999160776,
+      "auc_adds_0.1d": 0.8469209108097997,
+      "within_5cm_5deg": 0.3047979797979798,
+      "runtime_ms_median": 32.727894838899374,
+      "rate_hz": 30.55497473706835
+    },
+    "range_bin=[1.0, 2.0)": {
+      "n_samples": 18719,
+      "n_trajectories": 34,
+      "coverage": 0.8558149473796677,
+      "e_t_cm_mean": 18.07325172645627,
+      "e_t_cm_median": 1.5407180080694856,
+      "e_q_deg_mean": 80.20841396695289,
+      "e_q_deg_median": 6.722948075849915,
+      "e_q_sym_deg_mean": 26.39958907681648,
+      "e_q_sym_deg_median": 2.5592439927698027,
+      "speed_mean": 1.5049381501169656,
+      "speed_sym_mean": 0.5657962361487041,
+      "speed_sym_median": 0.054949608365616194,
+      "add_0.1d": 0.4461242587745072,
+      "adds_0.1d": 0.8117955018964689,
+      "add_sym_0.1d": 0.6988086970457824,
+      "within_5cm_5deg_sym": 0.5718254180244671,
+      "auc_add_0.1d": 0.3848690027706001,
+      "auc_adds_0.1d": 0.6907945393975631,
+      "within_5cm_5deg": 0.38217853517816125,
+      "runtime_ms_median": 29.031263664364815,
+      "rate_hz": 34.445624260836986
+    },
+    "range_bin=[2.0, inf)": {
+      "n_samples": 294481,
+      "n_trajectories": 498,
+      "coverage": 0.6482523490479861,
+      "e_t_cm_mean": 137.09866152046027,
+      "e_t_cm_median": 5.668513976014253,
+      "e_q_deg_mean": 42.386456030325974,
+      "e_q_deg_median": 2.929635928337026,
+      "e_q_sym_deg_mean": 13.144717988343412,
+      "e_q_sym_deg_median": 2.1850964475356003,
+      "speed_mean": 0.8462138519258023,
+      "speed_sym_mean": 0.33584832128123776,
+      "speed_sym_median": 0.04855633803939016,
+      "add_0.1d": 0.4734702748224843,
+      "adds_0.1d": 0.6103993126891039,
+      "add_sym_0.1d": 0.5755923132562033,
+      "within_5cm_5deg_sym": 0.27478513044984226,
+      "auc_add_0.1d": 0.4035162603762955,
+      "auc_adds_0.1d": 0.5350210031208127,
+      "within_5cm_5deg": 0.19973784386768587,
+      "runtime_ms_median": 31.538018491119146,
+      "rate_hz": 31.707762498826362
+    }
+  }
+}
