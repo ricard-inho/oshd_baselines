@@ -1,0 +1,99 @@
+{
+  "hardware": {
+    "host": "hera",
+    "cpu": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "method": "FoundationPose",
+  "upstream": "https://github.com/NVlabs/FoundationPose",
+  "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
+  "weights": {
+    "refiner": "2023-10-28-18-33-37",
+    "scorer": "2024-01-11-20-02-45"
+  },
+  "mode": "per-frame register() (no tracking)",
+  "refine_iters": 5,
+  "cad": "full",
+  "detector": "maskrcnn",
+  "detector_setting": "DET",
+  "detections": "/home/ricard/osh_dataset/oshd_baselines/work/fp_real_v3/detections/realsense_color/maskrcnn/DET/real_test.parquet",
+  "detector_meta": {
+    "hardware": {
+      "host": "hera",
+      "cpu": "x86_64",
+      "gpu": "NVIDIA GeForce RTX 3090"
+    },
+    "detector": "maskrcnn",
+    "setting": "SIM_TWIN_REAL",
+    "checkpoint": "weights/lists/SIM_TWIN_REAL.pt",
+    "train": {
+      "classes": [
+        "target"
+      ],
+      "lists": [
+        {
+          "list": "sim_zerog_docking_train_v3",
+          "stride": 2,
+          "samples": 18655,
+          "trajectories": 999
+        },
+        {
+          "list": "twin_train_v3",
+          "stride": 2,
+          "samples": 12166,
+          "trajectories": 160
+        },
+        {
+          "list": "real_realsense_color_train_v3",
+          "stride": 5,
+          "samples": 9877,
+          "trajectories": 63
+        }
+      ],
+      "iters": 8000,
+      "batch_size": 4,
+      "lr": 0.02,
+      "min_size": 480,
+      "max_size": 640,
+      "total_iters": 8000,
+      "init": "torchvision COCO (MaskRCNN_ResNet50_FPN_V2 COCO_V1)",
+      "sampling": "sources with equal probability",
+      "wall_s": 5302,
+      "gpu": "NVIDIA GeForce RTX 3090"
+    },
+    "run_dir": "../../results/real/real_realsense_color_test_v3",
+    "prepare": {
+      "benchmark": "v3",
+      "revision": "c8e5ca0d6f38cea943dfc60009dbfff9f7bf026f",
+      "domain": "real",
+      "task": null,
+      "split": "test",
+      "sensor": "realsense_color",
+      "stride": 1,
+      "n_trajectories": 16,
+      "n_samples": 14594,
+      "objects": {
+        "antena_1_solar": 10853,
+        "antena": 3741
+      }
+    },
+    "stride": 1,
+    "limit": null,
+    "top_k": 1,
+    "min_score": 0.05,
+    "runtime": "network + mask paste (decode excluded)",
+    "n_samples": 14594,
+    "n_detected": 14594,
+    "n_no_detection": 0
+  },
+  "input": "realsense_color RGB + realsense_depth registered into colour, undistorted (same K)",
+  "runtime": "detector + undistort + register (+ ICP); excludes decoding and depth registration",
+  "split": "test",
+  "domain": "real",
+  "sample_stride": 3,
+  "row": "foundationpose",
+  "n_samples": 4865,
+  "n_with_detection": 4765,
+  "n_with_depth": 3815,
+  "n_with_depth_in_mask": 3815
+}
